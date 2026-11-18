@@ -1,0 +1,35 @@
+MODULE U5
+TITLE 'U5 Functionality'
+
+DECLARATIONS
+REFRESH PIN 1;
+C3 PIN 2;
+CDAC PIN 3;
+C1 PIN 4;
+RAMSEL PIN 5;
+A17 PIN 6;
+A18 PIN 7;
+A19 PIN 8;
+A20 PIN 9;
+RAS PIN 19;
+DTACK PIN 18;
+CAS3 PIN 17;
+CAS2 PIN 16;
+CAS1 PIN 15;
+CAS0 PIN 14;
+MUX PIN 13;
+A17_MUX_A18 PIN 12;
+
+
+EQUATIONS
+
+!RAS        = !C3 # ( C1&!CDAC&C3);
+!DTACK      = !RAMSEL&((CAS0$CAS1) # (CAS2$CAS3));
+!CAS3       = ((RAMSEL#!( A20 &  A19)) & (!C1&(!CDAC#!C3))) # (  A20 &  A19 & !RAMSEL &((DTACK&!C1&CDAC&!C3) # (!DTACK &C1)  )  );
+!CAS2       = ((RAMSEL#!( A20 & !A19)) & (!C1&(!CDAC#!C3))) # (  A20 & !A19 & !RAMSEL &((DTACK&!C1&CDAC&!C3) # (!DTACK &C1)  )  );
+!CAS1       = ((RAMSEL#!(!A20 &  A19)) & (!C1&(!CDAC#!C3))) # ( !A20 &  A19 & !RAMSEL &((DTACK&!C1&CDAC&!C3) # (!DTACK &C1) )  );
+!CAS0       = ((RAMSEL#!(!A20 & !A19)) & (!C1&(!CDAC#!C3))) # ( !A20 & !A19 & !RAMSEL &((DTACK&!C1&CDAC&!C3) # (!DTACK &C1) )  );
+MUX         = (CDAC#C1)&!DTACK;
+A17_MUX_A18 = !RAMSEL & ((A17 & CDAC) # (A18 & !CDAC)) ;
+
+END U5

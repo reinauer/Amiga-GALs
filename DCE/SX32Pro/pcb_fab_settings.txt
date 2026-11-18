@@ -1,0 +1,18 @@
+Recommended PCB fab settings based on JLCPCB:
+---------------------------------------------
+
+PCB Thickness: 1.6mm
+
+6 layer pcb - layer sequence:
+
+L1: SX32PRO_GTL.gbr
+L2: SX32PRO_G1.gbr
+L3: SX32PRO_GP1.gbr
+L4: SX32PRO_GP2.gbr
+L5: SX32PRO_G14.gbr
+L6: SX32PRO_GBL.gbr
+
+Surface finish: ENIG-RoHS
+Gold fingers: YES
+45 degree finger chamfered: YES
+Remove Order Number: YES

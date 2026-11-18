@@ -1,0 +1,35 @@
+Name	TERM;
+Partno	xx;
+Revision 01;
+Date	11/24/89;
+Designer Scott Schaeffer;
+Company	CBM;
+Assembly A3000 040 coprocessor;
+Location U203;
+Device	G16V8;
+
+/**	68040 Bus translator Termination PAL **/
+/**	heisted from MOT bus adapter app note **/
+
+/** Inputs **/
+
+PIN 1		=	!plsterm;
+PIN [2..6]	=	[!ssterm,!sdsack1,!sdsack0,!savec,!sberr];
+PIN [7..9]	=	[!tend,!as,!avec];
+PIN [11,13,14]	=	[!dsack1,!dsack0,!berr];
+
+/** Outputs **/
+ 
+PIN [19..17,12,15]	=	[!pavec,!rterm,!eterm,!rdsack1,!rdsack0];
+
+ 
+
+/** logic equations **/
+pavec	=	avec & as;
+rterm	=	(savec # sberr # sdsack1 # sdsack0) & as
+  	&	eterm;
+eterm	=	((avec & as) # berr # dsack1 # dsack0);
+rdsack1	=	sdsack1 # ssterm ;
+rdsack0	=	sdsack0 # ssterm  # savec;
+ 
+

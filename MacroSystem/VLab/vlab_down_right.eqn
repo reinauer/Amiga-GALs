@@ -1,0 +1,40 @@
+; JED2EQN -- JEDEC file to Boolean Equations disassembler (Version V063)
+; Copyright (c) National Semiconductor Corporation 1990-1993
+; Disassembled from VLAB_R~1.JED. Date: 1-5-125
+;$GALMODE REGISTERED
+
+chip vlab_right GAL16V8
+
+CLK=1 i2=2 i3=3 i4=4 i5=5 i6=6 i7=7 i8=8 i9=9 GND=10 /OE=11 o12=12 
+rf13=13 rf14=14 rf15=15 f16=16 f17=17 f18=18 o19=19 VCC=20 
+
+@ues 0000000000000000
+@ptd unused
+
+equations
+
+o19 = gnd
+o19.oe = gnd
+f18 = f18 * /f16
+    + i3 * f18 * /i9
+    + i2 * /i4 * /f17 * f16 * i9
+    + i2 * /i3 * /i4 * /f17 * f16
+    + f18 * i4
+f18.oe = vcc
+f17 = i2 * f17 * /f16
+    + i2 * /i3 * /i4 * f16
+    + i2 * f17 * /i9
+    + i2 * i4 * f17
+f17.oe = vcc
+f16 = i4
+f16.oe = vcc
+rf15 := i6
+rf15.oe = OE
+rf14 := rf15
+rf14.oe = OE
+/rf13 := i6 * /rf14
+rf13.oe = OE
+/o12 = /i5 * i7 * /rf13
+    + /i5 * i6 * i7 * /rf14
+    + /i5 * i7 * /i8
+o12.oe = /i5 * i7
