@@ -1,0 +1,87 @@
+Name     U902;
+PartNo   391405-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A4000 rev B;
+Location U902;
+Device   g16v8ms;
+
+/*
+ * ISTATE: IDE cycle state machine (PAL16R6)
+ *
+ * Recovered from the JEDEC dump U902_391405-01_GAL16V8-15.JED with jed2pld;
+ * pin names from u902.pins.
+ * Pin names from the A4000 rev B schematic, sheet 15.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = CPUCLKB;         /* register clock */
+PIN 2  = !ACCESS;
+PIN 3  = A13;             /* not used by the logic */
+PIN 4  = !AS;
+PIN 5  = R_W;
+PIN 6  = A1;
+PIN 7  = !IDE_IREG;
+PIN 8  = CPUCLKB2;        /* also CPUCLKB, tied to pin 1 */
+PIN 9  = !IDE_INT;
+PIN 11 = !OE;             /* R911 1K to GND; output enable of the registers */
+PIN 12 = D31;
+PIN 13 = !SVARD;
+PIN 14 = !SVARC;
+PIN 15 = !SVARB;
+PIN 16 = !SVARA;          /* state registers, not connected externally */
+PIN 17 = !IOR;
+PIN 18 = !IOW;
+PIN 19 = !DSACK1;
+
+/* 16-bit cycle termination for IDE accesses */
+DSACK1 = ACCESS & DSACK1 & AS
+    # ACCESS & IOW & !IOR & !SVARA & SVARB & SVARC & !CPUCLKB2 & SVARD
+    # ACCESS & !IOW & IOR & !SVARA & SVARB & !SVARC & !CPUCLKB2 & SVARD
+    # ACCESS & !IOW & IOR & !SVARA & !A1 & !SVARB & SVARC & !CPUCLKB2 
+        & SVARD
+    # ACCESS & IOW & !IOR & !SVARA & !A1 & !SVARB & SVARC & !CPUCLKB2 
+        & !SVARD;
+DSACK1.oe = ACCESS;
+
+/* IDE write strobe */
+IOW.d = IOW & !IOR & !SVARA & !SVARB
+    # IOW & !IOR & !SVARA & SVARD
+    # IOW & !IOR & !SVARA & A1 & !SVARC
+    # !IOR & !R_W & !SVARA & !SVARB & !SVARC & SVARD;
+
+/* IDE read strobe */
+IOR.d = !IOW & IOR & !SVARA & !SVARB
+    # !IOW & IOR & !SVARA & SVARD
+    # !IOW & IOR & !SVARA & A1 & !SVARC
+    # !IOW & R_W & !SVARA & !SVARB & !SVARC & SVARD;
+
+/* IDE cycle state machine (SVARA..SVARD) */
+SVARA.d = !IOW & !IOR & SVARA & SVARB & !SVARC
+    # !IOW & !IOR & SVARA & SVARB & SVARD
+    # !IOW & !IOR & !SVARA & SVARB & SVARC & !SVARD;
+SVARB.d = !IOR & !SVARA & SVARB
+    # !IOW & !SVARA & SVARB
+    # !IOW & !IOR & SVARB & !SVARC
+    # !IOW & !IOR & SVARB & SVARD
+    # IOW & !IOR & !SVARA & SVARC & !SVARD
+    # !IOW & IOR & !SVARA & SVARC & !SVARD;
+SVARC.d = IOW & !IOR & !SVARA & SVARD
+    # !IOW & IOR & !SVARA & SVARD
+    # !IOW & !IOR & SVARB & SVARD
+    # IOW & !IOR & !SVARA & SVARB & SVARC
+    # !IOW & IOR & !SVARA & SVARB & SVARC;
+SVARD.d = !IOW & !IOR & SVARB & !SVARC
+    # IOW & !IOR & !SVARA & A1 & !SVARC
+    # !IOW & IOR & !SVARA & A1 & !SVARC
+    # IOW & !IOR & !SVARA & !SVARB & !SVARC
+    # !IOW & IOR & !SVARA & !SVARB & !SVARC
+    # IOW & !IOR & !SVARA & !SVARC & SVARD
+    # !IOW & IOR & !SVARA & !SVARC & SVARD
+    # ACCESS & !IOW & !IOR & !SVARA & !SVARC & !SVARD;
+
+/* IDE interrupt status, read through the interrupt status register */
+!D31 = !IDE_INT;
+D31.oe = IDE_IREG;

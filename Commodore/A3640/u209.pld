@@ -1,0 +1,101 @@
+Name     U209;
+PartNo   391472-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A3640 rev 3.1;
+Location U209;
+Device   g22v10;
+
+/*
+ * BCTL: 68030/68040 bus arbitration (GAL22V10), revision -01
+ *
+ * Recovered from the JEDEC dump U209_391472-01.jed with jed2pld;
+ * pin names from u209.pins.
+ * Pin names from the A3640 rev 3.1 schematic, sheet 4. The schematic shows a PLCC28
+ * part; the numbers here are the DIP24 pins used by the JEDEC file.
+ * bctl.pld in this directory is the later revision 391472-03; this file recovers
+ * the older 391472-01 from its dump.  The state register names BS0..BS3 are from bctl.pld.
+ * CUPL names cannot start with a digit: _040RSTI is RSTI_040, _040IPL(n) is IPLn_040.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = BCLK;            /* not used by the logic */
+PIN 2  = !SBGACK030;
+PIN 3  = !SBR030;
+PIN 4  = !BB040;
+PIN 5  = !BR040;
+PIN 6  = !LOCK;
+PIN 7  = !LOCKE;          /* pin 8 not connected */
+PIN 9  = !RSTI_040;       /* pins 10, 11, 13 not connected */
+PIN 14 = !BS1;
+PIN 15 = !BS0;
+PIN 16 = !BS2;
+PIN 17 = !BS3;            /* state registers, not connected externally */
+PIN 18 = f18;
+PIN 19 = !BG040;
+PIN 20 = !BG;
+PIN 21 = !BGACK040;       /* pins 18, 22, 23 not connected */
+
+BGACK040.d = !f18 & !BS3 & !BS2 & !BS0 & !BS1
+    # !SBGACK030 & !SBR030 & f18 & !BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # f18 & !BS3 & !RSTI_040 & !BS0 & BS1
+    # f18 & !BS3 & RSTI_040 & !BS1
+    # f18 & !BS3 & !BS2 & RSTI_040 & BS1
+    # !SBGACK030 & !SBR030 & f18 & BS3 & !BS2 & !RSTI_040 & BS0 & !BS1
+    # f18 & BS3 & !BS2 & RSTI_040 & !BS1
+    # f18 & BS3 & BS2 & RSTI_040 & !BS0 & !BS1
+    # f18 & BS3 & !BS2 & !BS0 & BS1
+    # f18 & !BS3 & BS2 & RSTI_040 & !BS0 & BS1
+    # f18 & BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1;
+BGACK040.oe = 'b'1;
+BG.d = SBR030 & f18 & BS3 & BS2 & !RSTI_040 & !BS0 & !BS1
+    # !SBGACK030 & SBR030 & f18 & !BS3 & !BS2 & !RSTI_040 & !BS1
+    # f18 & !BS3 & BS2 & !RSTI_040 & !BS1
+    # SBR030 & f18 & BS3 & !BS2 & !RSTI_040 & BS0 & !BS1;
+BG.oe = 'b'1;
+BG040 = f18 & BS3 & !BS2 & !BS0
+    # f18 & !BS3 & !BS0 & BS1;
+BG040.oe = 'b'1;
+!f18.d = BB040 & !f18 & !BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # SBR030 & BB040 & f18 & !BS3 & BS2 & !RSTI_040 & !BS0 & BS1;
+f18.oe = 'b'1;
+BS3.d = SBGACK030 & f18 & !BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # !SBR030 & BR040 & f18 & BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # !SBGACK030 & !SBR030 & BR040 & f18 & !BS3 & !BS2 & !RSTI_040 & !BS0 
+        & !BS1
+    # f18 & !BS3 & !BS2 & !RSTI_040 & BS0 & BS1
+    # SBGACK030 & !SBR030 & f18 & BS3 & !BS2 & !RSTI_040 & BS0 & !BS1
+    # f18 & !BS3 & BS2 & !RSTI_040 & !BS0 & !BS1
+    # SBGACK030 & SBR030 & f18 & BS3 & BS2 & !RSTI_040 & !BS0 & !BS1
+    # f18 & BS3 & !BS2 & !RSTI_040 & !BS0 & BS1;
+BS3.oe = 'b'1;
+BS2.d = f18 & !LOCKE & !BS3 & !BS2 & !RSTI_040 & !BS0 & BS1
+    # !SBGACK030 & SBR030 & f18 & !BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # SBR030 & f18 & BS3 & !BS2 & !RSTI_040 & BS0 & !BS1
+    # f18 & !BS3 & BS2 & !RSTI_040 & !BS0 & !BS1
+    # SBGACK030 & SBR030 & f18 & BS3 & BS2 & !RSTI_040 & !BS0 & !BS1
+    # SBR030 & LOCK & f18 & BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # !SBR030 & !BR040 & f18 & BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # !SBR030 & BB040 & f18 & !BS3 & BS2 & !RSTI_040 & !BS0 & BS1;
+BS2.oe = 'b'1;
+BS0.d = SBGACK030 & f18 & !BS3 & !BS2 & !RSTI_040 & !BS1
+    # !SBGACK030 & SBR030 & f18 & !BS3 & !BS2 & !RSTI_040 & !BS1
+    # !SBGACK030 & SBR030 & f18 & BS3 & BS2 & !RSTI_040 & !BS0 & !BS1
+    # f18 & !BS3 & BS2 & !RSTI_040 & BS0 & !BS1
+    # !SBGACK030 & !SBR030 & f18 & !BS3 & !BS2 & !RSTI_040 & BS0 & !BS1
+    # f18 & !BS3 & !BS2 & !RSTI_040 & BS0 & BS1
+    # SBGACK030 & !SBR030 & f18 & BS3 & !BS2 & !RSTI_040 & BS0 & !BS1
+    # !SBR030 & f18 & BS3 & BS2 & !RSTI_040 & !BS0 & !BS1;
+BS0.oe = 'b'1;
+BS1.d = f18 & !BS3 & !BS2 & !RSTI_040 & !BS0 & BS1
+    # !SBGACK030 & !SBR030 & BR040 & f18 & !BS3 & !BS2 & !RSTI_040 & !BS0 
+        & !BS1
+    # SBGACK030 & f18 & !BS3 & !BS2 & !RSTI_040 & BS0 & !BS1
+    # !SBGACK030 & !SBR030 & f18 & !BS3 & !BS2 & !RSTI_040 & BS0 & !BS1
+    # !SBR030 & f18 & BS3 & BS2 & !RSTI_040 & !BS0 & !BS1
+    # SBR030 & f18 & BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # !SBR030 & !BR040 & f18 & BS3 & !BS2 & !RSTI_040 & !BS0 & !BS1
+    # !SBR030 & BB040 & f18 & !BS3 & BS2 & !RSTI_040 & !BS0 & BS1;
+BS1.oe = 'b'1;

@@ -1,0 +1,12 @@
+#@ Name      U5
+#@ Date      22-Jun-2013
+#@ Designer  unknown (ABEL reimplementation, compiled with ispLEVER Classic 1.6)
+#@ Company   none
+#@ Assembly  A590 / A2091
+#@ Location  U5
+#@ Title     DRAM RAS/CAS/MUX and DTACK generation (GAL16V8)
+# Pin names from a590_u5.abl, which also produced a590_u5.jed. The ABEL source
+# declares no polarities, so RAS, DTACK, CASn and RAMSEL keep their plain names
+# although they are active low (the equations use !RAS etc.).
+REFRESH:1  C3:2  CDAC:3  C1:4  RAMSEL:5  A17:6  A18:7  A19:8  A20:9
+A17_MUX_A18:12  MUX:13  CAS0:14  CAS1:15  CAS2:16  CAS3:17  DTACK:18  RAS:19

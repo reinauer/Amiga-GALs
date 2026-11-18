@@ -1,0 +1,56 @@
+Name     XU1;
+PartNo   391679-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A1200 rev 2B;
+Location XU1;
+Device   g16v8ms;
+
+/*
+ * Optional ROM fixes: 32-bit ROM termination, no DSACK on INTACK, fast ROM OE (16R4 footprint, GAL16V8)
+ *
+ * Recovered from the JEDEC dump XU1_391679-01_Gal16V8-15.jed with jed2pld;
+ * pin names from xu1.pins.
+ * Pin names from the A1200 rev 2B schematic, sheet 11 (symbol pin names in brackets
+ * where they differ from the net).  The sheet lists the problems addressed:
+ *   1) 32-bit termination for ROM  2) inhibit _DSACK for INTACK  3) generate fast ROM OE.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = CPUCLK;          /* register clock */
+PIN 2  = !AS;
+PIN 3  = !ROMEN;
+PIN 4  = FC1;
+PIN 5  = FC0;
+PIN 6  = !CC_ENA;
+PIN 7  = A16;
+PIN 8  = !DSACK_1;
+PIN 9  = OPTION;          /* jumper XJ1 to GND, XR1 1K pull-up */
+PIN 11 = !OE;             /* wired to pin 18 (_OEO); output enable of the registers */
+PIN 12 = !DSACK_0;
+PIN 13 = !CB_ENA;
+PIN 14 = Q0;              /* state register, NC on the board */
+PIN 15 = XRDY;            /* symbol pin name Q1 */
+PIN 16 = NC0;
+PIN 17 = NC1;             /* not connected */
+PIN 18 = !OEO;            /* drives /OE (pin 11) */
+PIN 19 = !ROMOE;          /* to the ROMs via R596 (alternative to the Gayle _OE) */
+
+ROMOE = AS & ROMEN;
+ROMOE.oe = 'b'1;
+OEO = AS & ROMEN & !OPTION;
+OEO.oe = 'b'1;
+!NC1 = 'b'0;
+NC1.oe = 'b'0;
+!NC0 = 'b'0;
+NC0.oe = 'b'0;
+XRDY.d = AS & Q0;
+Q0.d = AS & ROMEN & !FC0 & !OPTION
+    # AS & ROMEN & !FC1 & !OPTION
+    # AS & ROMEN & !A16 & !OPTION;
+CB_ENA = AS & CC_ENA;
+CB_ENA.oe = 'b'1;
+!DSACK_0 = !DSACK_1;
+DSACK_0.oe = AS & ROMEN;

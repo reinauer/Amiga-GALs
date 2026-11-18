@@ -1,0 +1,54 @@
+Name     DAUGEN;
+PartNo   252128-03;
+Date     15-MAY-85;
+Revision 02;
+Designer Commodore;
+Company  Commodore;
+Assembly A1000 RAMROM (WCS) daughterboard;
+Location DAUGEN;
+Device   p16l8;
+
+/*
+ * RAM/ROM decode and enables (PAL16L8)
+ *
+ * Recovered from the JEDEC dump DAUGEN.JED with jed2pld;
+ * pin names from daugen.pins.
+ * Pin names from the PALASM pin list in A1000_Pals.pdf (Commodore-Amiga, 1985,
+ * marked PRELIMINARY; the dump may differ from the listed equations).
+ * '/' marks active-low signals, as in the PALASM listing.
+ */
+
+PIN 1  = A23;
+PIN 2  = A22;
+PIN 3  = A21;
+PIN 4  = !AS;
+PIN 5  = !DBR;            /* not used by the logic */
+PIN 6  = OVL;
+PIN 7  = !OVR;
+PIN 8  = XRDY;            /* not used by the logic */
+PIN 9  = !C3;
+PIN 11 = !C1;
+PIN 12 = !CNT;
+PIN 13 = !RE;
+PIN 14 = DAE;
+PIN 15 = !NC15;           /* not used by the logic */
+PIN 16 = A19;
+PIN 17 = !DTACK;
+PIN 18 = A20;
+PIN 19 = !ROME;
+
+ROME = A22 & A23 & A21 & A20 & AS & A19 & !OVR
+    # !A22 & !A23 & !A21 & !A20 & AS & !A19 & OVL & !OVR;
+ROME.oe = 'b'1;
+!DAE = !C3 & !C1
+    # RE
+    # A22 & A23 & A21 & A20 & AS & !DTACK & A19 & !OVR & !C3 & C1
+    # !A22 & !A23 & !A21 & !A20 & AS & !DTACK & !A19 & OVL & !OVR & !C3 & C1;
+DAE.oe = 'b'1;
+RE = A22 & A23 & A21 & A20 & AS & !DTACK & A19 & !OVR & !C3 & C1
+    # !A22 & !A23 & !A21 & !A20 & AS & !DTACK & !A19 & OVL & !OVR & !C3 & C1
+    # RE & C1
+    # RE & C3;
+RE.oe = 'b'1;
+CNT = DAE & C3 & !C1;
+CNT.oe = 'b'1;

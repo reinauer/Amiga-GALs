@@ -1,0 +1,12 @@
+# source       device   reference dump
+u212.pld       g22v10   u212_391478-01_gal22v10-15.jed
+u213.pld       g16v8ma  U213_391477-02_Gal16V8-10.JED
+u701.pld       g16v8ms  U701_391476-01_Gal16V8-10.JED
+u714.pld       g16v8ma  U714_391475-01_Gal16V8-10.JED
+u714.pld       p16l8    U714_391475-01_Pal16L8-10.jed
+u901.pld       g16v8ma  U901_391406-01_GAL16V8-15.JED
+u901.pld       p16l8    U901_391406-01_Pal16L8-15.JED
+u902.pld       g16v8ms  U902_391405-01_GAL16V8-15.JED
+u902.pld       p16r6    U902_391405-01_Pal16R6.JED
+u901_pio2.pld  g16v8ma  U901_PIO2_GAL16V8-15.jed
+u902_pio2.pld  g16v8ms  U902_PIO2_GAL16V8-15.jed

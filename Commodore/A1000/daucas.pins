@@ -1,0 +1,12 @@
+#@ Name      DAUCAS
+#@ PartNo    252128-04
+#@ Revision  01
+#@ Date      16-APR-85
+#@ Assembly  A1000 RAMROM (WCS) daughterboard
+#@ Location  DAUCAS
+#@ Title     RAM/ROM CAS and write protect (PAL16L8)
+# Pin names from the PALASM pin list in A1000_Pals.pdf (Commodore-Amiga, 1985,
+# marked PRELIMINARY; the dump may differ from the listed equations).
+# '/' marks active-low signals, as in the PALASM listing.
+/SPROM:1  A18:2  A17:3  /PRW:4  /UDS:5  /LDS:6  /RE:7  /RES:8  /ROME:9
+/C1:11  /BERR:12  /WPRO:13  /RRW:14  /LCEN:15  /UCEN:16  /CDR:17  /CDW:18  /ROMO1:19

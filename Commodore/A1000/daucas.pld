@@ -1,0 +1,67 @@
+Name     DAUCAS;
+PartNo   252128-04;
+Date     16-APR-85;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A1000 RAMROM (WCS) daughterboard;
+Location DAUCAS;
+Device   p16l8;
+
+/*
+ * RAM/ROM CAS and write protect (PAL16L8)
+ *
+ * Recovered from the JEDEC dump DAUCAS.JED with jed2pld;
+ * pin names from daucas.pins.
+ * Pin names from the PALASM pin list in A1000_Pals.pdf (Commodore-Amiga, 1985,
+ * marked PRELIMINARY; the dump may differ from the listed equations).
+ * '/' marks active-low signals, as in the PALASM listing.
+ */
+
+PIN 1  = !SPROM;
+PIN 2  = A18;
+PIN 3  = A17;             /* not used by the logic */
+PIN 4  = !PRW;
+PIN 5  = !UDS;
+PIN 6  = !LDS;
+PIN 7  = !RE;
+PIN 8  = !RES;
+PIN 9  = !ROME;
+PIN 11 = !C1;
+PIN 12 = !BERR;
+PIN 13 = !WPRO;
+PIN 14 = !RRW;
+PIN 15 = !LCEN;
+PIN 16 = !UCEN;
+PIN 17 = !CDR;
+PIN 18 = !CDW;
+PIN 19 = !ROMO1;
+
+ROMO1 = !A18 & !SPROM & !PRW & !WPRO & ROME;
+ROMO1.oe = 'b'1;
+CDW = PRW & RE
+    # CDW & !C1;
+CDW.oe = 'b'1;
+CDR = CDR & LDS
+    # CDR & UDS
+    # A18 & !PRW & RE & !C1
+    # !A18 & !PRW & RE & WPRO & !C1
+    # !A18 & SPROM & !PRW & RE & !C1;
+CDR.oe = 'b'1;
+UCEN = UCEN & !C1
+    # A18 & UDS & RE
+    # !A18 & UDS & RE & WPRO
+    # !A18 & SPROM & UDS & RE;
+UCEN.oe = 'b'1;
+LCEN = LCEN & !C1
+    # A18 & LDS & RE
+    # !A18 & LDS & RE & WPRO
+    # !A18 & SPROM & LDS & RE;
+LCEN.oe = 'b'1;
+RRW = A18 & !SPROM & PRW & RE & !WPRO;
+RRW.oe = 'b'1;
+WPRO = !RES & WPRO
+    # !A18 & PRW & RE;
+WPRO.oe = 'b'1;
+BERR = PRW & RE & WPRO;
+BERR.oe = 'b'1;

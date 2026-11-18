@@ -1,0 +1,12 @@
+#@ Name      P213
+#@ PartNo    391477-02
+#@ Assembly  A4000T rev 4.1
+#@ Location  P213
+#@ Title     MISC/CHIPRAM: chip RAM bridge control (PAL16L8, same part as A4000 U213)
+# Pin names from the A4000T rev 4.1 schematic, sheet 5 (PLCC20, same numbering as DIP20).
+# '/' marks active-low signals (schematic '_' prefix).
+/CWE:1  /CCRAS:2  /CCCAS:3  C3:4  C1:5  /CDAC:6  DRA0:7  /BLIT:8  /INT3:9
+DRA10:11              # not connected on the A4000T (DRA10 on the A4000)
+/BCWE:12              # via R214
+/BLOCK:13  /BRIDGE:14  BRIDGE_DIR:15  /KBLISS:16  /BLISS:17
+/CBLIT:18             # via R213; pin 19 not connected

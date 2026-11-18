@@ -1,0 +1,20 @@
+#@ Name      U902
+#@ PartNo    391405-01
+#@ Assembly  A4000 rev B
+#@ Location  U902
+#@ Title     ISTATE: IDE cycle state machine (PAL16R6)
+# Pin names from the A4000 rev B schematic, sheet 15.
+# '/' marks active-low signals (schematic '_' prefix).
+CPUCLKB:1
+/ACCESS:2  A13:3  /AS:4  R_W:5  A1:6  /IDE_IREG:7
+CPUCLKB2:8            # also CPUCLKB, tied to pin 1
+/IDE_INT:9
+/OE:11                # R911 1K to GND
+D31:12
+/SVARD:13  /SVARC:14  /SVARB:15  /SVARA:16   # state registers, not connected externally
+/IOR:17  /IOW:18  /DSACK1:19
+#> DSACK1 16-bit cycle termination for IDE accesses
+#> IOW IDE write strobe
+#> IOR IDE read strobe
+#> SVARA IDE cycle state machine (SVARA..SVARD)
+#> D31 IDE interrupt status, read through the interrupt status register

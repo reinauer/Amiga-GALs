@@ -1,0 +1,83 @@
+Name     P702;
+PartNo   391475-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A4000T rev 4.1;
+Location P702;
+Device   g16v8ma;
+
+/*
+ * Zorro: Zorro II/III address space decode (PAL16L8, same part as A4000 U714)
+ *
+ * Recovered from the JEDEC dump P702_391475-01_Gal16V8-10.JED with jed2pld;
+ * pin names from p702.pins.
+ * Pin names from the A4000T rev 4.1 schematic, sheet 13 (PLCC20).
+ * Pins 3-9,11 are EAD24..31 here; the A4000 schematic calls the same Zorro
+ * contacts ED8..ED15 (Zorro II D8..D15 = Zorro III AD24..AD31), hence the double names.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = EAD22;
+PIN 2  = EAD23;
+PIN 3  = EAD24_ED8;
+PIN 4  = EAD25_ED9;
+PIN 5  = EAD26_ED10;
+PIN 6  = EAD27_ED11;
+PIN 7  = EAD28_ED12;
+PIN 8  = EAD29_ED13;
+PIN 9  = EAD30_ED14;
+PIN 11 = !EAD31_ED15;
+PIN 12 = !MEMZ2;
+PIN 13 = !IOZ2;
+PIN 14 = !CCS;
+PIN 15 = EAD18;
+PIN 16 = EAD19;
+PIN 17 = EAD20;
+PIN 18 = EAD21;
+PIN 19 = !ADDRZ3;
+
+ADDRZ3 = !EAD23 & !EAD22 & EAD24_ED8 & !EAD21 & EAD25_ED9 & !EAD20 
+        & EAD26_ED10 & !EAD19 & EAD27_ED11 & !EAD18 & EAD28_ED12 
+        & EAD29_ED13 & EAD30_ED14 & !EAD31_ED15
+    # EAD28_ED12 & EAD31_ED15
+    # EAD30_ED14 & EAD31_ED15
+    # EAD29_ED13 & EAD31_ED15;
+ADDRZ3.oe = 'b'1;
+!EAD21 = 'b'0;
+EAD21.oe = 'b'0;
+!EAD20 = 'b'0;
+EAD20.oe = 'b'0;
+!EAD19 = 'b'0;
+EAD19.oe = 'b'0;
+!EAD18 = 'b'0;
+EAD18.oe = 'b'0;
+CCS = 'b'0;
+CCS.oe = 'b'0;
+IOZ2 = EAD23 & EAD22 & !EAD24_ED8 & EAD21 & !EAD25_ED9 & !EAD20 
+        & !EAD26_ED10 & EAD19 & !EAD27_ED11 & !EAD28_ED12 & !EAD29_ED13 
+        & !EAD30_ED14 & EAD31_ED15
+    # EAD23 & EAD22 & EAD21 & !EAD20 & EAD19 & CCS
+    # EAD23 & !EAD22 & !EAD24_ED8 & EAD21 & !EAD25_ED9 & !EAD20 
+        & !EAD26_ED10 & !EAD27_ED11 & !EAD28_ED12 & !EAD29_ED13 
+        & !EAD30_ED14 & EAD31_ED15
+    # EAD23 & !EAD22 & EAD21 & !EAD20 & CCS
+    # EAD23 & !EAD22 & !EAD24_ED8 & EAD21 & !EAD25_ED9 & EAD20 & !EAD26_ED10
+         & !EAD19 & !EAD27_ED11 & !EAD28_ED12 & !EAD29_ED13 & !EAD30_ED14 
+        & EAD31_ED15
+    # EAD23 & !EAD22 & EAD21 & EAD20 & !EAD19 & CCS;
+IOZ2.oe = 'b'1;
+MEMZ2 = !EAD23 & !EAD22 & !EAD24_ED8 & EAD21 & !EAD25_ED9 & !EAD26_ED10 
+        & !EAD27_ED11 & !EAD28_ED12 & !EAD29_ED13 & !EAD30_ED14 & EAD31_ED15
+    # !EAD23 & !EAD22 & EAD21 & CCS
+    # !EAD23 & EAD22 & !EAD24_ED8 & !EAD25_ED9 & !EAD26_ED10 & !EAD27_ED11 
+        & !EAD28_ED12 & !EAD29_ED13 & !EAD30_ED14 & EAD31_ED15
+    # !EAD23 & EAD22 & CCS
+    # EAD23 & !EAD22 & !EAD24_ED8 & !EAD21 & !EAD25_ED9 & !EAD26_ED10 
+        & !EAD27_ED11 & !EAD28_ED12 & !EAD29_ED13 & !EAD30_ED14 & EAD31_ED15
+    # EAD23 & !EAD22 & !EAD21 & CCS
+    # EAD23 & EAD22 & !EAD24_ED8 & EAD21 & !EAD25_ED9 & EAD20 & !EAD26_ED10 
+        & !EAD19 & !EAD27_ED11 & !EAD28_ED12 & !EAD29_ED13 & !EAD30_ED14 
+        & EAD31_ED15;
+MEMZ2.oe = 'b'1;

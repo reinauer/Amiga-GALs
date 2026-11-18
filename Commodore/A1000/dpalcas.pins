@@ -1,0 +1,13 @@
+#@ Name      DPALCAS
+#@ PartNo    252128-02
+#@ Revision  03
+#@ Date      15-MAY-85
+#@ Assembly  A1000 RAMROM (WCS) daughterboard
+#@ Location  DPALCAS
+#@ Title     RAM/ROM CAS generation (PAL16L8)
+# Pin names from the PALASM pin list in A1000_Pals.pdf (Commodore-Amiga, 1985,
+# marked PRELIMINARY; the dump may differ from the listed equations).
+# '/' marks active-low signals, as in the PALASM listing.
+/ARW:1  A20:2  A19:3  /PRW:4  /UDS:5  /LDS:6  /ROME:7  /RE:8  /RGAE:9
+/DAE:11  /ROMO1:12   # listed as /ROM01, the equations call it ROMO1
+/C1:13  /RRW:14  LCEN:15  UCEN:16  /CDR:17  /CDW:18  /NC19:19

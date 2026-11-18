@@ -1,0 +1,9 @@
+# source     device  reference dump
+dpalcas.pld  p16l8   DPALCAS.JED
+dpalcas.pld  g16v8ma DPALCAS.JED
+dpalen.pld   p16l8   DPALEN.JED
+dpalen.pld   g16v8ma DPALEN.JED
+daucas.pld   p16l8   DAUCAS.JED
+daucas.pld   g16v8ma DAUCAS.JED
+daugen.pld   p16l8   DAUGEN.JED
+daugen.pld   g16v8ma DAUGEN.JED

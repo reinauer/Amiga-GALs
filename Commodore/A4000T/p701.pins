@@ -1,0 +1,15 @@
+#@ Name      P701
+#@ PartNo    391476-01
+#@ Assembly  A4000T rev 4.1
+#@ Location  P701
+#@ Title     Arbiter: interrupt priority latch, bus grant gating, chip RAM bridge latch
+# Pin names from the A4000T rev 4.1 schematic, sheet 13 (drawn as PAL16R4, PLCC20).
+# Same part and logic as A4000 U701.
+# '/' marks active-low signals (schematic '_' prefix).
+/EC1:1                # clock: buffered C1 (_EC1)
+/CIPL0:2  /CIPL1:3  /CIPL2:4
+/BOSS:5  /CBR:6  I7M:7  /BR:8  /INTENA:9
+/OE:11                # R720 1K to GND
+/BG:12  /BG30:13      # pin 14 (Q3) not connected
+/IPL2:15  /IPL1:16  /IPL0:17
+READLT:18  /CCS:19

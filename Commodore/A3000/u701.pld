@@ -1,0 +1,56 @@
+Name     U701;
+PartNo   390528-02;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A3000 rev 9;
+Location U701;
+Device   p16r4;
+
+/*
+ * Interrupt priority latch and bus grant gating (PAL16R4A)
+ *
+ * Recovered from the JEDEC dump U701_rev2_p16r4a.JED with jed2pld;
+ * pin names from u701.pins.
+ * Pin names from the A3000 rev 9 schematic, sheet 14 (amigawiki vector edition).
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = I7M;             /* register clock */
+PIN 2  = !CIPL0;
+PIN 3  = !CIPL1;
+PIN 4  = !CIPL2;
+PIN 5  = !PINT1;
+PIN 6  = !PINT4;
+PIN 7  = !PINT5;
+PIN 8  = !PINT7;
+PIN 9  = !INTENA;
+PIN 11 = !OE;             /* tied to GND; output enable of the registers */
+PIN 12 = !BG;
+PIN 13 = !BG30;           /* pin 14 (Q3) not connected */
+PIN 15 = !IPL2;
+PIN 16 = !IPL1;
+PIN 17 = !IPL0;
+PIN 18 = !BOSS;
+PIN 19 = !CBR;
+
+IPL0.d = PINT7 & INTENA
+    # PINT5 & !PINT7 & INTENA
+    # CIPL0 & CIPL1 & CIPL2 & INTENA
+    # CIPL0 & !CIPL1 & CIPL2 & !PINT7 & INTENA
+    # PINT1 & !PINT4 & !PINT5 & !PINT7 & INTENA
+    # CIPL0 & !CIPL2 & !PINT4 & !PINT5 & !PINT7 & INTENA;
+IPL1.d = PINT7 & INTENA
+    # CIPL0 & CIPL1 & CIPL2 & INTENA
+    # !CIPL0 & CIPL1 & CIPL2 & !PINT7 & INTENA
+    # CIPL1 & !CIPL2 & !PINT4 & !PINT5 & !PINT7 & INTENA;
+IPL2.d = PINT7 & INTENA
+    # PINT5 & !PINT7 & INTENA
+    # CIPL0 & CIPL1 & CIPL2 & INTENA
+    # PINT4 & !PINT5 & !PINT7 & INTENA
+    # !CIPL0 & CIPL1 & CIPL2 & !PINT7 & INTENA
+    # CIPL0 & !CIPL1 & CIPL2 & !PINT7 & INTENA
+    # !CIPL0 & !CIPL1 & CIPL2 & !PINT5 & !PINT7 & INTENA;
+BG = !BOSS & BG30;
+BG.oe = !CBR;

@@ -1,0 +1,13 @@
+# source       device   reference dump
+term.pld       g16v8    U203_391490-01.jed
+buscon.pld     g22v10   U204_391470-02.jed
+busterm.pld    g22v10   U205_391471-01.jed
+oebus.pld      g22v10   U207_391468-01.jed
+lebus.pld      g16v8    U208_391489-01.jed
+u209.pld       g22v10   U209_391472-01.jed
+bctl.pld       g22v10   U209_391472-03.jed
+u211.pld       g22v10   U211_391491-01.jed
+taxlat.pld     g22v10   U213_391467-01.jed
+mapper.pld     g22v10   U400_391469-01.jed
+rst.pld        g16v8    U401_391488-01.jed
+buscon.pld     g22v10   U204_391470-01.jed

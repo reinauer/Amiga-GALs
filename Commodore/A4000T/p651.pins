@@ -1,0 +1,13 @@
+#@ Name      P651
+#@ PartNo    391663-03
+#@ Assembly  A4000T rev 4.1
+#@ Location  P651
+#@ Title     HD_DECODE: SCSI/IDE address decode and cycle termination (GAL22V10)
+# Pin names from the A4000T rev 4.1 schematic, sheet 12. The schematic shows a
+# PLCC28 part; the numbers here are the DIP24 pins used by the JEDEC file.
+# '/' marks active-low signals (schematic '_' prefix).
+CPUCLKB:1
+/DS:2  A12:3  A13:4  A1:5  /SCSI:6  A8:7  /AS:8  R_W:9  /SMASTER:10  /IDE_INT:11
+/SLACK:13
+/ACCESS:14  D31:15  /DSACK1:16  /IDE_CS2:17  /IDE_CS1:18  /DSACK0:19
+/DLY_AS2:20  /DLY_AS1:21  /PCB_SCSI:22  /HD_STAT:23

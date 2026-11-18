@@ -1,0 +1,9 @@
+#@ Name      VLAB_TOP_RIGHT
+#@ Designer  MacroSystem
+#@ Company   MacroSystem
+#@ Assembly  VLab
+#@ Location  top right
+#@ Title     MacroSystem VLab GAL (top right)
+# No schematic is available, so the pins keep the generic jed2pld names
+# (i = input, o/f = combinational output, rf/ro = registered output).
+# vlab_top_right.eqn is the JED2EQN disassembly of the same JEDEC file.

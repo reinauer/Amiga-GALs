@@ -1,0 +1,16 @@
+#@ Name      U209
+#@ PartNo    391472-01
+#@ Assembly  A3640 rev 3.1
+#@ Location  U209
+#@ Title     BCTL: 68030/68040 bus arbitration (GAL22V10), revision -01
+# Pin names from the A3640 rev 3.1 schematic, sheet 4. The schematic shows a PLCC28
+# part; the numbers here are the DIP24 pins used by the JEDEC file.
+# bctl.pld in this directory is the later revision 391472-03; this file recovers
+# the older 391472-01 from its dump.  The state register names BS0..BS3 are from bctl.pld.
+# CUPL names cannot start with a digit: _040RSTI is RSTI_040, _040IPL(n) is IPLn_040.
+# '/' marks active-low signals (schematic '_' prefix).
+BCLK:1
+/SBGACK030:2  /SBR030:3  /BB040:4  /BR040:5  /LOCK:6  /LOCKE:7     # pin 8 not connected
+/RSTI_040:9                                                          # pins 10, 11, 13 not connected
+/BS1:14  /BS0:15  /BS2:16  /BS3:17   # state registers, not connected externally
+/BG040:19  /BG:20  /BGACK040:21      # pins 18, 22, 23 not connected

@@ -1,0 +1,17 @@
+# <source.pld> <cupl device> <reference.jed>
+u414.pld p20l10 original-PAL/U414.jed
+u502.pld p20l10 original-PAL/U502.jed
+u503.pld p20l10 original-PAL/U503.jed
+u505.pld p20l10 original-PAL/U505.jed
+u415.pld p20l8 original-PAL/U415.jed
+u417.pld p20l8 original-PAL/U417.jed
+u602.pld p20l8 original-PAL/U602.jed
+u506.pld p16r6 original-PAL/U506.jed
+u414.pld g22v10 alternative-GAL/U414_GAL22V10.jed
+u415.pld g22v10 alternative-GAL/U415_GAL22V10.jed
+u417.pld g22v10 alternative-GAL/U417_GAL22V10.jed
+u502.pld g22v10 alternative-GAL/U502_GAL22V10.jed
+u503.pld g22v10 alternative-GAL/U503_GAL22V10.jed
+u505.pld g22v10 alternative-GAL/U505_GAL22V10.jed
+u602.pld g22v10 alternative-GAL/U602_GAL22V10.jed
+u506.pld g16v8ms alternative-GAL/U506_GAL16V8.jed

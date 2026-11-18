@@ -1,0 +1,13 @@
+#@ Name      P652
+#@ PartNo    391733-01
+#@ Assembly  A4000T rev 4.1
+#@ Location  P652
+#@ Title     HD_STATE: SCSI/IDE cycle state machine (GAL22V10)
+# Pin names from the A4000T rev 4.1 schematic, sheet 12. The schematic shows a
+# PLCC28 part; the numbers here are the DIP24 pins used by the JEDEC file.
+# '/' marks active-low signals (schematic '_' prefix).
+CPUCLKB:1
+/ACCESS:2             # from P651; pin 3 not connected
+/AS:4  R_W:5  A1:6  /SMASTER:7      # pins 8-11 and 13 marked NC
+SCDSACK:14  SCSTATE:15  /STERM:16  /DSACK1:17  /IOW:18  /IOR:19
+/SVARD:20  /SVARC:21  /SVARB:22  /SVARA:23

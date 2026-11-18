@@ -1,0 +1,52 @@
+Name     P701;
+PartNo   391476-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A4000T rev 4.1;
+Location P701;
+Device   g16v8ms;
+
+/*
+ * Arbiter: interrupt priority latch, bus grant gating, chip RAM bridge latch
+ *
+ * Recovered from the JEDEC dump P701_391476-01_Gal16V8-10.JED with jed2pld;
+ * pin names from p701.pins.
+ * Pin names from the A4000T rev 4.1 schematic, sheet 13 (drawn as PAL16R4, PLCC20).
+ * Same part and logic as A4000 U701.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = !EC1;            /* clock: buffered C1 (_EC1); register clock */
+PIN 2  = !CIPL0;
+PIN 3  = !CIPL1;
+PIN 4  = !CIPL2;
+PIN 5  = !BOSS;
+PIN 6  = !CBR;
+PIN 7  = I7M;
+PIN 8  = !BR;
+PIN 9  = !INTENA;
+PIN 11 = !OE;             /* R720 1K to GND; output enable of the registers */
+PIN 12 = !BG;
+PIN 13 = !BG30;           /* pin 14 (Q3) not connected */
+PIN 14 = ro14;
+PIN 15 = !IPL2;
+PIN 16 = !IPL1;
+PIN 17 = !IPL0;
+PIN 18 = READLT;
+PIN 19 = !CCS;
+
+CCS = 'b'0;
+CCS.oe = 'b'0;
+!READLT = CCS & I7M;
+READLT.oe = 'b'1;
+IPL0.d = CIPL0 & INTENA;
+IPL1.d = CIPL1 & INTENA;
+IPL2.d = CIPL2 & INTENA;
+!ro14.d = 'b'0;
+BG30 = !BOSS & CBR
+    # !BOSS & BR;
+BG30.oe = 'b'1;
+BG = 'b'0;
+BG.oe = !BOSS;

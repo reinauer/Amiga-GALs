@@ -1,0 +1,71 @@
+Name     DPALEN;
+PartNo   252128-01;
+Date     15-MAY-85;
+Revision 02;
+Designer Commodore;
+Company  Commodore;
+Assembly A1000 RAMROM (WCS) daughterboard;
+Location DPALEN;
+Device   p16l8;
+
+/*
+ * RAM/ROM enables, DTACK and VPA (PAL16L8); RAMROM version of the main board PALEN
+ *
+ * Recovered from the JEDEC dump DPALEN.JED with jed2pld;
+ * pin names from dpalen.pins.
+ * Pin names from the PALASM pin list in A1000_Pals.pdf (Commodore-Amiga, 1985,
+ * marked PRELIMINARY; the dump may differ from the listed equations).
+ * '/' marks active-low signals, as in the PALASM listing.
+ */
+
+PIN 1  = A23;
+PIN 2  = A22;
+PIN 3  = A21;
+PIN 4  = !AS;
+PIN 5  = !DBR;
+PIN 6  = OVL;
+PIN 7  = !OVR;
+PIN 8  = XRDY;
+PIN 9  = !C3;
+PIN 11 = !C1;
+PIN 12 = !VPA;
+PIN 13 = !MYRAME;
+PIN 14 = !DAE;
+PIN 15 = !RGAE;
+PIN 16 = !RE;
+PIN 17 = !DTACK;
+PIN 18 = !BLS;
+PIN 19 = NC19;            /* not used by the logic */
+
+BLS = !A22 & !A23 & !A21 & AS & !DTACK & !OVL & !OVR & !C3 & C1
+    # A22 & A23 & !A21 & AS & !DTACK & !OVR & !C3 & C1
+    # BLS & C1
+    # BLS & C3;
+BLS.oe = 'b'1;
+DTACK = !A22 & !A23 & A21 & AS & XRDY
+    # A22 & !A23 & AS & XRDY
+    # !A22 & A23 & !A21 & AS & XRDY
+    # XRDY & MYRAME & C3
+    # RE & C3
+    # RGAE & C3
+    # AS & DTACK & XRDY;
+DTACK.oe = !OVR;
+RE = !A22 & !A23 & !A21 & AS & !DTACK & !DBR & !OVL & !OVR & !C3 & C1
+    # RE & C1
+    # RE & C3;
+RE.oe = 'b'1;
+RGAE = A22 & A23 & !A21 & AS & !DTACK & !DBR & !OVR & !C3 & C1
+    # RGAE & C1
+    # RGAE & C3;
+RGAE.oe = 'b'1;
+DAE = DBR & !C3 & C1
+    # DAE & C1
+    # DAE & C3;
+DAE.oe = 'b'1;
+MYRAME = A22 & A23 & A21 & AS & !DTACK & !OVR & !C3 & C1
+    # !A22 & !A23 & !A21 & AS & !DTACK & OVL & !OVR & !C3 & C1
+    # MYRAME & C1
+    # MYRAME & C3;
+MYRAME.oe = 'b'1;
+VPA = !A22 & A23 & A21 & AS;
+VPA.oe = !OVR;

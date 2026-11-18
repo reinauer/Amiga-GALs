@@ -1,0 +1,87 @@
+Name     P652;
+PartNo   391733-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A4000T rev 4.1;
+Location P652;
+Device   g22v10;
+
+/*
+ * HD_STATE: SCSI/IDE cycle state machine (GAL22V10)
+ *
+ * Recovered from the JEDEC dump P652_391733-01_Gal22V10-15.JED with jed2pld;
+ * pin names from p652.pins.
+ * Pin names from the A4000T rev 4.1 schematic, sheet 12. The schematic shows a
+ * PLCC28 part; the numbers here are the DIP24 pins used by the JEDEC file.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = CPUCLKB;
+PIN 2  = !ACCESS;         /* from P651; pin 3 not connected */
+PIN 4  = !AS;
+PIN 5  = R_W;
+PIN 6  = A1;
+PIN 7  = !SMASTER;        /* pins 8-11 and 13 marked NC */
+PIN 14 = SCDSACK;
+PIN 15 = SCSTATE;
+PIN 16 = !STERM;
+PIN 17 = !DSACK1;
+PIN 18 = !IOW;
+PIN 19 = !IOR;
+PIN 20 = !SVARD;
+PIN 21 = !SVARC;
+PIN 22 = !SVARB;
+PIN 23 = !SVARA;
+
+SVARA.d = SVARA & SVARB & !SVARC & !IOR & !IOW
+    # SVARA & SVARB & SVARD & !IOR & !IOW
+    # !SVARA & SVARB & SVARC & !SVARD & !IOR & !IOW;
+SVARA.oe = 'b'1;
+SVARB.d = !SVARA & SVARB & !IOR
+    # !SVARA & SVARB & !IOW
+    # SVARB & !SVARC & !IOR & !IOW
+    # SVARB & SVARD & !IOR & !IOW
+    # !SVARA & SVARC & !SVARD & !IOR & IOW
+    # !SVARA & SVARC & !SVARD & IOR & !IOW;
+SVARB.oe = 'b'1;
+SVARC.d = !SVARA & SVARD & !IOR & IOW
+    # !SVARA & SVARD & IOR & !IOW
+    # SVARB & SVARD & !IOR & !IOW
+    # !SVARA & SVARB & SVARC & !IOR & IOW
+    # !SVARA & SVARB & SVARC & IOR & !IOW;
+SVARC.oe = 'b'1;
+SVARD.d = SVARB & !SVARC & !IOR & !IOW
+    # !SVARA & !SVARC & !IOR & A1 & IOW
+    # !SVARA & !SVARC & IOR & A1 & !IOW
+    # !SVARA & !SVARB & !SVARC & !IOR & IOW
+    # !SVARA & !SVARB & !SVARC & IOR & !IOW
+    # !SVARA & !SVARC & SVARD & !IOR & IOW
+    # !SVARA & !SVARC & SVARD & IOR & !IOW
+    # !SVARA & ACCESS & !SVARC & !SVARD & !IOR & !IOW;
+SVARD.oe = 'b'1;
+IOR.d = !SVARA & !SVARB & IOR & !IOW
+    # !SVARA & SVARD & IOR & !IOW
+    # !SVARA & !SVARC & IOR & A1 & !IOW
+    # !SVARA & !SVARB & !SVARC & SVARD & R_W & !IOW;
+IOR.oe = 'b'1;
+IOW.d = !SVARA & !SVARB & !IOR & IOW
+    # !SVARA & SVARD & !IOR & IOW
+    # !SVARA & !SVARC & !IOR & A1 & IOW
+    # !SVARA & !SVARB & !SVARC & SVARD & !R_W & !IOR;
+IOW.oe = 'b'1;
+DSACK1 = ACCESS & AS & DSACK1
+    # !CPUCLKB & !SVARA & ACCESS & SVARB & SVARC & SVARD & !IOR & IOW
+    # !CPUCLKB & !SVARA & ACCESS & SVARB & !SVARC & SVARD & IOR & !IOW
+    # !CPUCLKB & !SVARA & ACCESS & !SVARB & SVARC & SVARD & IOR & !A1 & !IOW
+    # !CPUCLKB & !SVARA & ACCESS & !SVARB & SVARC & !SVARD & !IOR & !A1 
+        & IOW;
+DSACK1.oe = ACCESS;
+STERM.d = SMASTER & !STERM & SCSTATE & SCDSACK;
+STERM.oe = AS & SCDSACK;
+SCSTATE.d = SMASTER & SCDSACK;
+SCSTATE.oe = 'b'1;
+SCDSACK.d = AS & SCDSACK
+    # AS & SMASTER & DSACK1 & !SCSTATE;
+SCDSACK.oe = 'b'1;

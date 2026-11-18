@@ -1,0 +1,74 @@
+Name     P212;
+PartNo   391732-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A4000T rev 4.1;
+Location P212;
+Device   g16v8ma;
+
+/*
+ * RASCAS8: chip RAM CAS generation (PAL16L8)
+ *
+ * Recovered from the JEDEC dump P212_391732-01_Gal16V8-10.JED with jed2pld;
+ * pin names from p212.pins.
+ * Pin names from the A4000T rev 4.1 schematic, sheet 5 (PLCC20, same numbering as DIP20).
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = !CCCAS;
+PIN 2  = DRA0;
+PIN 3  = !LLDS;
+PIN 4  = !LMDS;
+PIN 5  = !UMDS;
+PIN 6  = !UUDS;
+PIN 7  = C3;
+PIN 8  = C1;
+PIN 9  = !CDAC;
+PIN 11 = !CCRAS;          /* pins 12 and 19 not connected */
+PIN 12 = o12;
+PIN 13 = !CBLIT;
+PIN 14 = !CWE;
+PIN 15 = !CCAS0;
+PIN 16 = !CCAS1;
+PIN 17 = !CCAS2;
+PIN 18 = !CCAS3;          /* via R212A..D */
+PIN 19 = o19;
+
+!o19 = C3 & CWE;
+o19.oe = 'b'1;
+CCAS3 = CCCAS & LLDS & C3 & !CBLIT & !CDAC
+    # CCCAS & C3 & !CWE & !C1 & CBLIT & CDAC
+    # CCCAS & !C3 & !C1 & CBLIT & CDAC
+    # DRA0 & CCCAS & CWE & !C1 & CBLIT & !CDAC
+    # C3 & CBLIT & CDAC & !CCRAS
+    # CCCAS & CCAS3;
+CCAS3.oe = 'b'1;
+CCAS2 = CCCAS & LMDS & C3 & !CBLIT & !CDAC
+    # CCCAS & C3 & !CWE & !C1 & CBLIT & CDAC
+    # CCCAS & !C3 & !C1 & CBLIT & CDAC
+    # DRA0 & CCCAS & CWE & !C1 & CBLIT & !CDAC
+    # C3 & CBLIT & CDAC & !CCRAS
+    # CCCAS & CCAS2;
+CCAS2.oe = 'b'1;
+CCAS1 = CCCAS & UMDS & C3 & !CBLIT & !CDAC
+    # !DRA0 & CCCAS & C3 & !CWE & !C1 & CBLIT & CDAC
+    # !DRA0 & CCCAS & !C3 & !C1 & CBLIT & CDAC
+    # !DRA0 & CCCAS & CWE & !C1 & CBLIT & !CDAC
+    # C3 & CBLIT & CDAC & !CCRAS
+    # CCCAS & CCAS1;
+CCAS1.oe = 'b'1;
+CCAS0 = CCCAS & UUDS & C3 & !CBLIT & !CDAC
+    # !DRA0 & CCCAS & C3 & !CWE & !C1 & CBLIT & CDAC
+    # !DRA0 & CCCAS & !C3 & !C1 & CBLIT & CDAC
+    # !DRA0 & CCCAS & CWE & !C1 & CBLIT & !CDAC
+    # C3 & CBLIT & CDAC & !CCRAS
+    # CCCAS & CCAS0;
+CCAS0.oe = 'b'1;
+CWE = 'b'0;
+CWE.oe = 'b'0;
+CBLIT = 'b'0;
+CBLIT.oe = 'b'0;
+!o12 = 'b'0;
+o12.oe = 'b'0;

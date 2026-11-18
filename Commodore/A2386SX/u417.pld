@@ -1,0 +1,74 @@
+Name     U417;
+PartNo   ;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A2386SX rev 1.0;
+Location U417;
+Device   p20l8;
+
+/*
+ * Dual-port RAM bank control, LS646 control, config register clock (PAL20L8)
+ *
+ * Recovered from the JEDEC dump U417.jed with jed2pld;
+ * pin names from u417.pins.
+ * Pin names from the A1k reverse-engineered A2386 schematic (rev 1.35, GONZO/A1k, 25.01.2023,
+ * amigawiki 2023_01_25_a2386.pdf), sheet 5.
+ * N$ nets (unnamed in the schematic) are named after the pin they connect to.
+ * '/' marks active-low signals (schematic overline).
+ */
+
+PIN 1  = MA0;
+PIN 2  = MA1;
+PIN 3  = MA2;
+PIN 4  = MA3;
+PIN 5  = MA4;
+PIN 6  = MA5;
+PIN 7  = MA6;
+PIN 8  = MA7;             /* dual-port RAM address */
+PIN 9  = !RRAS1;          /* bank 0 (U406/U407) _RAS, U401 RRAS1 through RP403D (net N$5282) */
+PIN 10 = DPMCAS;
+PIN 11 = !DPMWE;          /* dual-port RAM _WE after RP403A (net N$5249) */
+PIN 13 = !A68KEN;         /* U401/U402 A68KEN */
+PIN 14 = DPMDATA0;
+PIN 15 = !DPMOE0;         /* bank 0 (U406/U407) _OE (net N$9217) */
+PIN 16 = BANK0_A5;        /* bank 0 (U406/U407) A5 */
+PIN 17 = !ROW_EF;         /* internal latch: DRAM row address was $EF when RAS fell (pin not connected) */
+PIN 18 = L7FE9F;          /* clock of the config register U506 */
+PIN 19 = LS646_DIR;       /* U418 (74LS646) DIR */
+PIN 20 = LS646_CBA;       /* U418 CBA clock */
+PIN 21 = !ROW_CF;         /* internal latch: DRAM row address was $CF when RAS fell (pin not connected) */
+PIN 22 = LS646_CAB;       /* U418 CAB clock */
+PIN 23 = RP37A;           /* from U602 pin 16 */
+
+!LS646_CAB = !MA1 & !MA0 & !MA2 & !MA3 & ROW_CF & MA4 & MA5 & MA6 & MA7 
+        & !DPMCAS & DPMWE;
+LS646_CAB.oe = 'b'1;
+ROW_CF = MA1 & MA0 & MA2 & MA3 & !MA4 & !MA5 & MA6 & MA7 & !RRAS1
+    # ROW_CF & RRAS1
+    # MA1 & MA0 & MA2 & MA3 & ROW_CF & !MA4 & !MA5 & MA6 & MA7;
+ROW_CF.oe = 'b'1;
+!LS646_CBA = !MA1 & !MA0 & !MA2 & !MA3 & MA4 & MA5 & MA6 & MA7 & ROW_EF 
+        & !DPMCAS & DPMDATA0 & DPMWE;
+LS646_CBA.oe = 'b'1;
+!LS646_DIR = !MA1 & !MA0 & !MA2 & !MA3 & ROW_CF & MA4 & MA5 & MA6 & MA7 
+        & !DPMCAS & !DPMWE & A68KEN;
+LS646_DIR.oe = 'b'1;
+!L7FE9F = MA1 & MA0 & MA2 & MA3 & ROW_CF & MA4 & MA5 & MA6 & MA7 & !DPMCAS 
+        & DPMWE & A68KEN;
+L7FE9F.oe = 'b'1;
+ROW_EF = MA1 & MA0 & MA2 & MA3 & !MA4 & MA5 & MA6 & MA7 & !RRAS1
+    # ROW_EF & RRAS1
+    # MA1 & MA0 & MA2 & MA3 & !MA4 & MA5 & MA6 & MA7 & ROW_EF;
+ROW_EF.oe = 'b'1;
+!BANK0_A5 = RP37A & !MA5
+    # !MA5 & RRAS1
+    # !MA5 & A68KEN
+    # !MA5 & !MA7
+    # !MA5 & !MA6
+    # MA4 & !MA5
+    # !MA3 & !MA5;
+BANK0_A5.oe = 'b'1;
+DPMOE0 = LS646_DIR;
+DPMOE0.oe = 'b'1;

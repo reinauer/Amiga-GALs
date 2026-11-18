@@ -1,0 +1,73 @@
+Name     U901;
+PartNo   391406-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A4000 rev B;
+Location U901;
+Device   g16v8ma;
+
+/*
+ * IDECODE: IDE address decode and chip selects (PAL16L8)
+ *
+ * Recovered from the JEDEC dump U901_391406-01_GAL16V8-15.JED with jed2pld;
+ * pin names from u901.pins.
+ * Pin names from the A4000 rev B schematic, sheet 15.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = !AS;
+PIN 2  = !DS;
+PIN 3  = A12;
+PIN 4  = A13;
+PIN 5  = A1;
+PIN 6  = !SCSI;
+PIN 7  = CPUCLKB;         /* pins 8, 9, 11 not connected */
+PIN 12 = AS_HI;           /* schematic net "AS" (inverted _AS), clocks U907 */
+PIN 13 = !ACCESS;         /* IDE buffer enable, also U902 pin 2 (named _ACCESS on the A4000T) */
+PIN 14 = !DSACK1;
+PIN 15 = !DLY_AS1;
+PIN 16 = !DLY_AS2;        /* not connected on the A4000; named after the A4000T P651 signals */
+PIN 17 = !IDE_CS2;
+PIN 18 = !IDE_CS1;
+PIN 19 = !IDE_IREG;
+
+/* interrupt status register select: $DD3000/1, $DD3004/5, ... $DD3FFC/D */
+IDE_IREG = DS & A12 & A13 & !A1 & SCSI;
+IDE_IREG.oe = 'b'1;
+
+/* chip select of the IDE command block (and data register): $DD2000-$DD2FFF, held until AS goes away */
+IDE_CS1 = !A12 & A13 & SCSI
+    # !AS & IDE_CS1;
+IDE_CS1.oe = 'b'1;
+
+/* chip select of the IDE control block: $DD3002/3, $DD3006/7, ... $DD3FFE/F, held until AS goes away */
+IDE_CS2 = A12 & A13 & A1 & SCSI
+    # !AS & IDE_CS2;
+IDE_CS2.oe = 'b'1;
+
+/* AS delayed by another half clock */
+DLY_AS2 = !DLY_AS2 & DLY_AS1 & !CPUCLKB
+    # DLY_AS2 & DLY_AS1;
+DLY_AS2.oe = 'b'1;
+
+/* AS delayed to the next CPUCLKB rising edge */
+DLY_AS1 = AS & !DLY_AS1 & CPUCLKB
+    # AS & DLY_AS1;
+DLY_AS1.oe = 'b'1;
+
+/* 16-bit cycle termination for the interrupt status register */
+DSACK1 = AS & A12 & A13 & !A1 & SCSI;
+DSACK1.oe = A12 & A13 & !A1 & SCSI & DLY_AS1;
+
+/* IDE access phase: starts two clocks after AS for CS1/CS2 cycles, ends with AS */
+ACCESS = A12 & A13 & A1 & DLY_AS2 & SCSI & CPUCLKB
+    # !A12 & A13 & DLY_AS2 & SCSI & CPUCLKB
+    # AS & ACCESS
+    # !CPUCLKB & ACCESS;
+ACCESS.oe = 'b'1;
+
+/* inverted AS, clocks the address latch U907 */
+!AS_HI = !AS;
+AS_HI.oe = 'b'1;

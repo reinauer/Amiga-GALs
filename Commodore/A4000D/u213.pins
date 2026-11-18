@@ -1,0 +1,12 @@
+#@ Name      U213
+#@ PartNo    391477-02
+#@ Assembly  A4000 rev B
+#@ Location  U213
+#@ Title     MISC/CHIPRAM: chip RAM bridge control (PAL16L8)
+# Pin names from the A4000 rev B schematic, sheet 5.
+# '/' marks active-low signals (schematic '_' prefix).
+/CWE:1  /CCRAS:2  /CCCAS:3  C3:4  C1:5  /CDAC:6  DRA0:7  /BLIT:8  /INT3:9
+DRA10:11
+/BCWE:12              # via R211
+/BLOCK:13  /BRIDGE:14  BRIDGE_DIR:15  /KBLISS:16  /BLISS:17
+/CBLIT:18             # via R212; pin 19 not connected

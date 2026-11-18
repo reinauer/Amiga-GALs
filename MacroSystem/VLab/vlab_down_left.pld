@@ -1,0 +1,67 @@
+Name     VLAB_DOWN_LEFT;
+PartNo   ;
+Date     ;
+Revision 01;
+Designer MacroSystem;
+Company  MacroSystem;
+Assembly VLab;
+Location down left;
+Device   g16v8ma;
+
+/*
+ * MacroSystem VLab GAL (down left)
+ *
+ * Recovered from the JEDEC dump vlab_down_left.jed with jed2pld;
+ * pin names from vlab_down_left.pins.
+ * No schematic is available, so the pins keep the generic jed2pld names
+ * (i = input, o/f = combinational output, rf/ro = registered output).
+ * vlab_down_left.eqn is the JED2EQN disassembly of the same JEDEC file.
+ */
+
+PIN 1  = i1;
+PIN 2  = i2;
+PIN 3  = i3;
+PIN 4  = i4;
+PIN 5  = i5;
+PIN 6  = i6;
+PIN 7  = i7;
+PIN 8  = i8;
+PIN 9  = i9;
+PIN 11 = !i11;
+PIN 12 = o12;
+PIN 13 = o13;
+PIN 14 = o14;
+PIN 15 = f15;
+PIN 16 = f16;
+PIN 17 = o17;
+PIN 18 = o18;
+PIN 19 = o19;
+
+!o19 = !i4 & !i5 & !i6 & !i7 & !i8
+    # i4 & !i5 & !i6 & i7 & !i8 & !i9
+    # !i4 & i5 & !i6 & i7 & !i8 & !i9
+    # i4 & i5 & i6 & i7 & !i8 & !i9
+    # !i5 & !i6 & !i7 & !i8 & i9;
+o19.oe = i2 & !i1 & f16 & f15 & !i9 & i11;
+!o18 = i4 & !i5 & !i6 & !i8 & !i9
+    # i4 & i5 & !i6 & !i7 & i8 & !i9
+    # !i5 & !i6 & !i7 & !i8;
+o18.oe = i2 & !i1 & f16 & f15 & !i9 & i11;
+!o17 = !i5 & !i6 & !i7 & !i8 & i9
+    # i4 & !i6 & !i8 & !i9
+    # !i4 & !i5 & i6 & !i7 & !i8 & !i9
+    # !i6 & i7 & !i8 & !i9;
+o17.oe = i2 & !i1 & f16 & f15 & !i9 & i11;
+!f16 = i2 & !i1 & !i3 & !i4 & !i5 & i6 & !i7 & !i8 & i9 & i11
+    # i2 & !f16;
+f16.oe = 'b'1;
+!f15 = i2 & i1 & i3 & !f16
+    # i2 & !f15;
+f15.oe = 'b'1;
+!o14 = i2 & !i3 & i11;
+o14.oe = 'b'1;
+o13 = 'b'0;
+o13.oe = 'b'0;
+!o12 = i4 & !i5 & !i6 & !i7 & !i8
+    # !i5 & !i6 & !i7 & !i8 & i9;
+o12.oe = i2 & !i1 & f16 & f15 & !i9 & i11;

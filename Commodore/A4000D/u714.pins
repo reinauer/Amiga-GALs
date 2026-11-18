@@ -1,0 +1,17 @@
+#@ Name      U714
+#@ PartNo    391475-01
+#@ Assembly  A4000 rev B
+#@ Location  U714
+#@ Title     Zorro: Zorro II/III address space decode (PAL16L8)
+# Pin names from the A4000 rev B schematic, sheet 13.
+# The schematic calls pins 3-9,11 ED8..ED15 (the motherboard side of CN600). On
+# the daughter card those CN600 contacts (80,78,76,71,69,67,65,63) are EAD24..31:
+# Zorro II D8..D15 = Zorro III AD24..AD31 (A24..A31 in the address phase). The
+# A4000T schematic calls the same PAL inputs EAD24..31, hence the double names.
+# '/' marks active-low signals (schematic '_' prefix).
+EA22:1  EA23:2
+EAD24_ED8:3  EAD25_ED9:4  EAD26_ED10:5  EAD27_ED11:6
+EAD28_ED12:7  EAD29_ED13:8  EAD30_ED14:9  EAD31_ED15:11
+/MEMZ2:12  /IOZ2:13  /CCS:14
+EA18:15  EA19:16  EA20:17  EA21:18
+/ADDRZ3:19

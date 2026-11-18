@@ -1,0 +1,84 @@
+Name     U5;
+PartNo   ;
+Date     22-Jun-2013;
+Revision 01;
+Designer unknown (ABEL reimplementation, compiled with ispLEVER Classic 1.6);
+Company  none;
+Assembly A590 / A2091;
+Location U5;
+Device   g16v8ma;
+
+/*
+ * DRAM RAS/CAS/MUX and DTACK generation (GAL16V8)
+ *
+ * Recovered from the JEDEC dump a590_u5.jed with jed2pld;
+ * pin names from a590_u5.pins.
+ * Pin names from a590_u5.abl, which also produced a590_u5.jed. The ABEL source
+ * declares no polarities, so RAS, DTACK, CASn and RAMSEL keep their plain names
+ * although they are active low (the equations use !RAS etc.).
+ */
+
+PIN 1  = REFRESH;         /* not used by the logic */
+PIN 2  = C3;
+PIN 3  = CDAC;
+PIN 4  = C1;
+PIN 5  = RAMSEL;
+PIN 6  = A17;
+PIN 7  = A18;
+PIN 8  = A19;
+PIN 9  = A20;
+PIN 12 = A17_MUX_A18;
+PIN 13 = MUX;
+PIN 14 = CAS0;
+PIN 15 = CAS1;
+PIN 16 = CAS2;
+PIN 17 = CAS3;
+PIN 18 = DTACK;
+PIN 19 = RAS;
+
+!RAS = !C3
+    # !CDAC & C1;
+RAS.oe = 'b'1;
+!DTACK = !RAMSEL & CAS1 & !CAS0
+    # !RAMSEL & !CAS1 & CAS0
+    # CAS3 & !RAMSEL & !CAS2
+    # !CAS3 & !RAMSEL & CAS2;
+DTACK.oe = 'b'1;
+CAS3 = C3 & CDAC & !C1
+    # C1 & RAMSEL
+    # C1 & !A20
+    # C1 & !A19
+    # DTACK & C1
+    # !CDAC & DTACK & !RAMSEL & A19 & A20
+    # !DTACK & !C1 & !RAMSEL & A19 & A20;
+CAS3.oe = 'b'1;
+CAS2 = C3 & CDAC & !C1
+    # C1 & RAMSEL
+    # C1 & !A20
+    # C1 & A19
+    # DTACK & C1
+    # !CDAC & DTACK & !RAMSEL & !A19 & A20
+    # !DTACK & !C1 & !RAMSEL & !A19 & A20;
+CAS2.oe = 'b'1;
+CAS1 = C3 & CDAC & !C1
+    # C1 & RAMSEL
+    # C1 & A20
+    # C1 & !A19
+    # DTACK & C1
+    # !CDAC & DTACK & !RAMSEL & A19 & !A20
+    # !DTACK & !C1 & !RAMSEL & A19 & !A20;
+CAS1.oe = 'b'1;
+CAS0 = C3 & CDAC & !C1
+    # C1 & RAMSEL
+    # C1 & A20
+    # C1 & A19
+    # DTACK & C1
+    # !CDAC & DTACK & !RAMSEL & !A19 & !A20
+    # !DTACK & !C1 & !RAMSEL & !A19 & !A20;
+CAS0.oe = 'b'1;
+!MUX = !CDAC & !C1
+    # DTACK;
+MUX.oe = 'b'1;
+A17_MUX_A18 = CDAC & !RAMSEL & A17
+    # !CDAC & !RAMSEL & A18;
+A17_MUX_A18.oe = 'b'1;

@@ -1,0 +1,17 @@
+#@ Name      XU9
+#@ PartNo    391549-02
+#@ Assembly  A1200 rev 1D
+#@ Location  XU9
+#@ Title     ROM wait states and 32-bit ROM termination fix (16R4 footprint, GAL16V8)
+# Pin names from the A1200 rev 1D schematic, sheet 3 ("Channel Z"):
+#   "OOPS! - 32-bit / slow ROM: XJ9 in - add ROM wait".
+# '/' marks active-low signals (schematic '_' prefix).
+CPUCLK:1
+/AS:2  /ROMEN:3  FC1:4  FC0:5  A17:6  A16:7  /DSACK_1:8
+XJ9:9                 # jumper XJ9 to GND, XR9 1K pull-up
+/EN:11                # register output enable, wired to pin 18
+/DSACK_0:12  /AVEC:13
+Q0:14                 # state register, NC on the board
+XRDY:15               # pin 16 and 17 NC
+/REGOE:18             # drives /EN (pin 11)
+/RST:19

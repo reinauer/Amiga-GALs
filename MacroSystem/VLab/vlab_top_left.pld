@@ -1,0 +1,55 @@
+Name     VLAB_TOP_LEFT;
+PartNo   ;
+Date     ;
+Revision 01;
+Designer MacroSystem;
+Company  MacroSystem;
+Assembly VLab;
+Location top left;
+Device   g16v8ms;
+
+/*
+ * MacroSystem VLab GAL (top left)
+ *
+ * Recovered from the JEDEC dump vlab_top_left.jed with jed2pld;
+ * pin names from vlab_top_left.pins.
+ * No schematic is available, so the pins keep the generic jed2pld names
+ * (i = input, o/f = combinational output, rf/ro = registered output).
+ * vlab_top_left.eqn is the JED2EQN disassembly of the same JEDEC file.
+ */
+
+PIN 2  = i2;
+PIN 3  = i3;
+PIN 4  = i4;
+PIN 6  = i6;
+PIN 7  = i7;
+PIN 8  = i8;
+PIN 9  = i9;
+PIN 12 = f12;
+PIN 13 = rf13;
+PIN 14 = f14;
+PIN 15 = o15;
+PIN 16 = f16;
+PIN 17 = f17;
+PIN 18 = rf18;
+PIN 19 = rf19;
+
+rf19.d = rf19 & i4 & i9
+    # !i4 & f16 & i9;
+rf18.d = rf18 & !i4 & i9
+    # i4 & f14 & i9;
+f17 = rf13 & i9;
+f17.oe = !rf13 & i9;
+f16 = i3 & !i4
+    # i4 & f17;
+f16.oe = !i7 & i9;
+!o15 = i2 & !f12;
+o15.oe = i2 & i9 & !f12;
+f14 = !i4 & i6
+    # i4 & i8;
+f14.oe = !i7 & i9;
+rf13.d = !i4 & rf13 & i9
+    # i4 & f16 & i9;
+!f12 = !i3 & !rf13
+    # !i6 & rf13;
+f12.oe = 'b'1;

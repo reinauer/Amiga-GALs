@@ -1,0 +1,29 @@
+#@ Name      U901
+#@ PartNo    PIO2
+#@ Designer  unknown
+#@ Company   unknown
+#@ Assembly  A4000 rev B
+#@ Location  U901
+#@ Title     IDECODE, PIO mode 2 variant: IDE address decode and chip selects (GAL16V8)
+# Faster replacement for the Commodore 391406-01 (u901.pld), used together with
+# u902_pio2.pld.  Compared with the original, /ACCESS starts as soon as /AS is
+# asserted instead of two clocks later, and the IDE chip selects are no longer
+# held until /AS goes away.
+# Builders have reported intermittent or no boot with PIO2 and some
+# accelerators (TF4060, A3640); keep the PIO0 pair as the baseline.
+# Pin names from the A4000 rev B schematic, sheet 15.
+# '/' marks active-low signals (schematic '_' prefix).
+/AS:1  /DS:2  A12:3  A13:4  A1:5  /SCSI:6  CPUCLKB:7     # pins 8, 9, 11 not connected
+AS_HI:12              # schematic net "AS" (inverted _AS), clocks U907
+/ACCESS:13            # IDE buffer enable, also U902 pin 2 (named _ACCESS on the A4000T)
+/DSACK1:14
+/DLY_AS1:15  /DLY_AS2:16   # not connected on the A4000; named after the A4000T P651 signals
+/IDE_CS2:17  /IDE_CS1:18  /IDE_IREG:19
+#> DLY_AS1 AS stretched to the next CPUCLKB rising edge after AS goes away
+#> DLY_AS2 not used in this version (output disabled)
+#> IDE_IREG interrupt status register select: $DD3000/1, $DD3004/5, ... $DD3FFC/D
+#> IDE_CS1 chip select of the IDE command block (and data register): $DD2000-$DD2FFF
+#> IDE_CS2 chip select of the IDE control block: $DD3002/3, $DD3006/7, ... $DD3FFE/F
+#> DSACK1 16-bit cycle termination for the interrupt status register
+#> ACCESS IDE access phase for CS1/CS2 cycles: starts with AS, ends with the stretched AS
+#> AS_HI inverted AS, clocks the address latch U907

@@ -1,0 +1,99 @@
+Name     U902;
+PartNo   PIO2;
+Date     ;
+Revision 01;
+Designer unknown;
+Company  unknown;
+Assembly A4000 rev B;
+Location U902;
+Device   g16v8ms;
+
+/*
+ * ISTATE, PIO mode 2 variant: IDE cycle state machine (GAL16V8)
+ *
+ * Recovered from the JEDEC dump U902_PIO2_GAL16V8-15.jed with jed2pld;
+ * pin names from u902_pio2.pins.
+ * Faster replacement for the Commodore 391405-01 (u902.pld), used together with
+ * u901_pio2.pld.  Counted in CPUCLKB clocks from /ACCESS (simulated):
+ *   data register (A1=0):  /IOR or /IOW 3 clocks starting 1 clock after /ACCESS,
+ *                          /DSACK1 after 1 (read) or 2 (write) clocks;
+ *                          original: 5 clocks starting 2 clocks after /ACCESS,
+ *                          /DSACK1 after 4 (read) or 5 (write) clocks.
+ *   task file (A1=1):      8 clock strobe as before, but it starts 1 clock
+ *                          after /ACCESS (was 2), and /DSACK1 comes 1 clock earlier.
+ * D31 (interrupt status) is now only driven on reads of the status register.
+ * Builders have reported intermittent or no boot with PIO2 and some
+ * accelerators (TF4060, A3640); keep the PIO0 pair as the baseline.
+ * Pin names from the A4000 rev B schematic, sheet 15.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = CPUCLKB;         /* register clock */
+PIN 2  = !ACCESS;
+PIN 3  = A13;             /* not used by the logic */
+PIN 4  = !AS;
+PIN 5  = R_W;
+PIN 6  = A1;
+PIN 7  = !IDE_IREG;
+PIN 8  = CPUCLKB2;        /* also CPUCLKB, tied to pin 1 */
+PIN 9  = !IDE_INT;
+PIN 11 = !OE;             /* R911 1K to GND; output enable of the registers */
+PIN 12 = D31;
+PIN 13 = !SVARD;
+PIN 14 = !SVARC;
+PIN 15 = !SVARB;
+PIN 16 = !SVARA;          /* state registers, not connected externally */
+PIN 17 = !IOR;
+PIN 18 = !IOW;
+PIN 19 = !DSACK1;
+
+/* 16-bit cycle termination for IDE accesses */
+DSACK1 = !IOW & IOR & !SVARA & !A1 & !SVARB & !SVARC & !CPUCLKB2 & !SVARD
+    # IOW & !IOR & !SVARA & !A1 & !SVARB & !SVARC & !CPUCLKB2 & SVARD
+    # IOW & !IOR & !SVARA & SVARB & SVARC & !CPUCLKB2 & SVARD
+    # !IOW & IOR & !SVARA & SVARB & !SVARC & !CPUCLKB2 & SVARD
+    # DSACK1 & AS;
+DSACK1.oe = ACCESS;
+
+/* IDE write strobe */
+!IOW.d = IOW & !IOR & !SVARA & !A1 & !SVARB & SVARC & SVARD
+    # !IOW & !IOR & SVARB & !SVARC & !SVARD
+    # !IOR & !SVARA & SVARB & SVARC & !SVARD
+    # !ACCESS & !IOW & !SVARA & !SVARD
+    # !IOW & R_W & !SVARA & !SVARD
+    # !IOW & IOR & !SVARA
+    # !IOW & !SVARA & SVARC & !SVARD;
+
+/* IDE read strobe */
+!IOR.d = !IOW & IOR & !SVARA & !A1 & !SVARB & SVARC & SVARD
+    # !IOW & !IOR & SVARB & !SVARC & !SVARD
+    # !IOW & !SVARA & SVARB & SVARC & !SVARD
+    # !ACCESS & !IOR & !SVARA & !SVARD
+    # !IOR & !R_W & !SVARA & !SVARD
+    # IOW & !IOR & !SVARA
+    # !IOR & !SVARA & SVARC & !SVARD;
+
+/* IDE cycle state machine (SVARA..SVARD) */
+!SVARA.d = !IOW & !IOR & SVARB & !SVARC & !SVARD
+    # !IOR & !SVARA & !SVARB & !SVARD
+    # !IOW & IOR & !SVARA
+    # IOW & !IOR & !SVARA;
+!SVARB.d = IOW & !IOR & !SVARA & !SVARB & SVARD
+    # !IOW & IOR & !SVARA & !SVARB & SVARD
+    # !IOW & !IOR & SVARB & !SVARC & !SVARD
+    # !IOW & !SVARA & !SVARB & !SVARC & !SVARD
+    # IOW & !IOR & !SVARA & !SVARB & !SVARC;
+!SVARC.d = !IOW & !IOR & SVARB & !SVARC & !SVARD
+    # !IOR & !SVARA & !SVARC & !SVARD
+    # !IOW & IOR & !SVARA & !SVARB & !SVARD
+    # !IOR & !SVARA & !SVARB & !SVARD
+    # !IOW & !IOR & !SVARA & !SVARD
+    # !IOW & !SVARA & !SVARC & !SVARD;
+!SVARD.d = !IOW & !IOR & !SVARA & !SVARD
+    # !IOW & !IOR & SVARB & !SVARC & !SVARD
+    # IOW & !IOR & !SVARA & SVARC
+    # !IOW & IOR & !SVARA & SVARC;
+
+/* IDE interrupt status, read through the interrupt status register */
+D31 = IDE_INT;
+D31.oe = R_W & IDE_IREG;

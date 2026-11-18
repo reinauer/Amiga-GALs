@@ -1,0 +1,74 @@
+Name     U901;
+PartNo   PIO2;
+Date     ;
+Revision 01;
+Designer unknown;
+Company  unknown;
+Assembly A4000 rev B;
+Location U901;
+Device   g16v8ma;
+
+/*
+ * IDECODE, PIO mode 2 variant: IDE address decode and chip selects (GAL16V8)
+ *
+ * Recovered from the JEDEC dump U901_PIO2_GAL16V8-15.jed with jed2pld;
+ * pin names from u901_pio2.pins.
+ * Faster replacement for the Commodore 391406-01 (u901.pld), used together with
+ * u902_pio2.pld.  Compared with the original, /ACCESS starts as soon as /AS is
+ * asserted instead of two clocks later, and the IDE chip selects are no longer
+ * held until /AS goes away.
+ * Builders have reported intermittent or no boot with PIO2 and some
+ * accelerators (TF4060, A3640); keep the PIO0 pair as the baseline.
+ * Pin names from the A4000 rev B schematic, sheet 15.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = !AS;
+PIN 2  = !DS;
+PIN 3  = A12;
+PIN 4  = A13;
+PIN 5  = A1;
+PIN 6  = !SCSI;
+PIN 7  = CPUCLKB;         /* pins 8, 9, 11 not connected */
+PIN 12 = AS_HI;           /* schematic net "AS" (inverted _AS), clocks U907 */
+PIN 13 = !ACCESS;         /* IDE buffer enable, also U902 pin 2 (named _ACCESS on the A4000T) */
+PIN 14 = !DSACK1;
+PIN 15 = !DLY_AS1;
+PIN 16 = !DLY_AS2;        /* not connected on the A4000; named after the A4000T P651 signals */
+PIN 17 = !IDE_CS2;
+PIN 18 = !IDE_CS1;
+PIN 19 = !IDE_IREG;
+
+/* interrupt status register select: $DD3000/1, $DD3004/5, ... $DD3FFC/D */
+IDE_IREG = DS & A12 & A13 & !A1 & SCSI;
+IDE_IREG.oe = 'b'1;
+
+/* chip select of the IDE command block (and data register): $DD2000-$DD2FFF */
+IDE_CS1 = !A12 & A13 & SCSI;
+IDE_CS1.oe = 'b'1;
+
+/* chip select of the IDE control block: $DD3002/3, $DD3006/7, ... $DD3FFE/F */
+IDE_CS2 = A12 & A13 & A1 & SCSI;
+IDE_CS2.oe = 'b'1;
+
+/* not used in this version (output disabled) */
+DLY_AS2 = 'b'0;
+DLY_AS2.oe = 'b'0;
+
+/* AS stretched to the next CPUCLKB rising edge after AS goes away */
+DLY_AS1 = DLY_AS1 & !CPUCLKB
+    # AS;
+DLY_AS1.oe = 'b'1;
+
+/* 16-bit cycle termination for the interrupt status register */
+DSACK1 = AS & A12 & A13 & !A1 & SCSI;
+DSACK1.oe = A12 & A13 & !A1 & SCSI & DLY_AS1;
+
+/* IDE access phase for CS1/CS2 cycles: starts with AS, ends with the stretched AS */
+ACCESS = !A12 & A13 & SCSI & DLY_AS1
+    # A13 & A1 & SCSI & DLY_AS1;
+ACCESS.oe = 'b'1;
+
+/* inverted AS, clocks the address latch U907 */
+!AS_HI = !AS;
+AS_HI.oe = 'b'1;

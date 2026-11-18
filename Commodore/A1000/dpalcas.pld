@@ -1,0 +1,65 @@
+Name     DPALCAS;
+PartNo   252128-02;
+Date     15-MAY-85;
+Revision 03;
+Designer Commodore;
+Company  Commodore;
+Assembly A1000 RAMROM (WCS) daughterboard;
+Location DPALCAS;
+Device   p16l8;
+
+/*
+ * RAM/ROM CAS generation (PAL16L8)
+ *
+ * Recovered from the JEDEC dump DPALCAS.JED with jed2pld;
+ * pin names from dpalcas.pins.
+ * Pin names from the PALASM pin list in A1000_Pals.pdf (Commodore-Amiga, 1985,
+ * marked PRELIMINARY; the dump may differ from the listed equations).
+ * '/' marks active-low signals, as in the PALASM listing.
+ */
+
+PIN 1  = !ARW;
+PIN 2  = A20;
+PIN 3  = A19;
+PIN 4  = !PRW;
+PIN 5  = !UDS;
+PIN 6  = !LDS;
+PIN 7  = !ROME;
+PIN 8  = !RE;
+PIN 9  = !RGAE;
+PIN 11 = !DAE;
+PIN 12 = !ROMO1;          /* listed as /ROM01, the equations call it ROMO1 */
+PIN 13 = !C1;
+PIN 14 = !RRW;
+PIN 15 = LCEN;
+PIN 16 = UCEN;
+PIN 17 = !CDR;
+PIN 18 = !CDW;
+PIN 19 = !NC19;           /* not used by the logic */
+
+CDW = PRW & RE
+    # PRW & RGAE
+    # CDW & !C1;
+CDW.oe = 'b'1;
+CDR = !PRW & RE & !C1
+    # !PRW & !C1 & RGAE
+    # CDR & LDS
+    # CDR & UDS;
+CDR.oe = 'b'1;
+!UCEN = !UCEN & !RE & !DAE
+    # !RE & C1 & !DAE
+    # !UDS & C1 & !DAE
+    # !UDS & !UCEN & !DAE;
+UCEN.oe = 'b'1;
+!LCEN = !LCEN & !RE & !DAE
+    # !RE & C1 & !DAE
+    # !LDS & C1 & !DAE
+    # !LDS & !LCEN & !DAE;
+LCEN.oe = 'b'1;
+RRW = PRW & RE
+    # ARW & C1 & DAE
+    # RRW & DAE;
+RRW.oe = 'b'1;
+ROMO1 = A20 & A19 & !PRW & ROME
+    # !A20 & !A19 & !PRW & ROME;
+ROMO1.oe = 'b'1;

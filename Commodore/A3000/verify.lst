@@ -1,0 +1,8 @@
+# source       device   reference dump
+u202.pld       g16v8ma  U202.jed
+u203.pld       p16l8    U203_Pal16L8.jed
+u203.pld       g16v8ma  U203.jed
+u701.pld       p16r4    U701_rev2_p16r4a.JED
+u701.pld       g16v8ms  U701_rev2_g16v8.JED
+u714.pld       p16l8    U714_Pal16L8.jed
+u714.pld       g16v8ma  U714.jed

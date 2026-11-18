@@ -1,0 +1,33 @@
+#@ Name      U902
+#@ PartNo    PIO2
+#@ Designer  unknown
+#@ Company   unknown
+#@ Assembly  A4000 rev B
+#@ Location  U902
+#@ Title     ISTATE, PIO mode 2 variant: IDE cycle state machine (GAL16V8)
+# Faster replacement for the Commodore 391405-01 (u902.pld), used together with
+# u901_pio2.pld.  Counted in CPUCLKB clocks from /ACCESS (simulated):
+#   data register (A1=0):  /IOR or /IOW 3 clocks starting 1 clock after /ACCESS,
+#                          /DSACK1 after 1 (read) or 2 (write) clocks;
+#                          original: 5 clocks starting 2 clocks after /ACCESS,
+#                          /DSACK1 after 4 (read) or 5 (write) clocks.
+#   task file (A1=1):      8 clock strobe as before, but it starts 1 clock
+#                          after /ACCESS (was 2), and /DSACK1 comes 1 clock earlier.
+# D31 (interrupt status) is now only driven on reads of the status register.
+# Builders have reported intermittent or no boot with PIO2 and some
+# accelerators (TF4060, A3640); keep the PIO0 pair as the baseline.
+# Pin names from the A4000 rev B schematic, sheet 15.
+# '/' marks active-low signals (schematic '_' prefix).
+CPUCLKB:1
+/ACCESS:2  A13:3  /AS:4  R_W:5  A1:6  /IDE_IREG:7
+CPUCLKB2:8            # also CPUCLKB, tied to pin 1
+/IDE_INT:9
+/OE:11                # R911 1K to GND
+D31:12
+/SVARD:13  /SVARC:14  /SVARB:15  /SVARA:16   # state registers, not connected externally
+/IOR:17  /IOW:18  /DSACK1:19
+#> DSACK1 16-bit cycle termination for IDE accesses
+#> IOW IDE write strobe
+#> IOR IDE read strobe
+#> SVARA IDE cycle state machine (SVARA..SVARD)
+#> D31 IDE interrupt status, read through the interrupt status register

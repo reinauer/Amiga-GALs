@@ -1,0 +1,56 @@
+Name     XU9;
+PartNo   391549-02;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A1200 rev 1D;
+Location XU9;
+Device   g16v8ms;
+
+/*
+ * ROM wait states and 32-bit ROM termination fix (16R4 footprint, GAL16V8)
+ *
+ * Recovered from the JEDEC dump XU9_391549-02_Gal16V8-15.jed with jed2pld;
+ * pin names from xu9.pins.
+ * Pin names from the A1200 rev 1D schematic, sheet 3 ("Channel Z"):
+ *   "OOPS! - 32-bit / slow ROM: XJ9 in - add ROM wait".
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = CPUCLK;          /* register clock */
+PIN 2  = !AS;
+PIN 3  = !ROMEN;
+PIN 4  = FC1;
+PIN 5  = FC0;
+PIN 6  = A17;
+PIN 7  = A16;
+PIN 8  = !DSACK_1;
+PIN 9  = XJ9;             /* jumper XJ9 to GND, XR9 1K pull-up */
+PIN 11 = !EN;             /* register output enable, wired to pin 18; output enable of the registers */
+PIN 12 = !DSACK_0;
+PIN 13 = !AVEC;
+PIN 14 = Q0;              /* state register, NC on the board */
+PIN 15 = XRDY;            /* pin 16 and 17 NC */
+PIN 16 = o16;
+PIN 17 = o17;
+PIN 18 = !REGOE;          /* drives /EN (pin 11) */
+PIN 19 = !RST;
+
+RST = 'b'0;
+RST.oe = 'b'0;
+REGOE = AS & !RST & ROMEN & !XJ9;
+REGOE.oe = 'b'1;
+!o17 = 'b'0;
+o17.oe = 'b'0;
+!o16 = 'b'0;
+o16.oe = 'b'0;
+XRDY.d = AS & !RST & Q0;
+Q0.d = AS & !RST & ROMEN & !FC0 & !XJ9
+    # AS & !RST & ROMEN & !FC1 & !XJ9
+    # AS & !RST & ROMEN & !A17 & !XJ9
+    # AS & !RST & ROMEN & !A16 & !XJ9;
+!AVEC = 'b'0;
+AVEC.oe = AS & !RST & FC1 & FC0 & A17 & A16;
+!DSACK_0 = !DSACK_1;
+DSACK_0.oe = AS & !RST & ROMEN;

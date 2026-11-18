@@ -1,0 +1,65 @@
+Name     U211;
+PartNo   391491-01;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A3640 rev 3.1;
+Location U211;
+Device   g22v10;
+
+/*
+ * START: 68040 bus translator, TCI/AVEC/TEND/START generation and IPL buffering (GAL22V10)
+ *
+ * Recovered from the JEDEC dump U211_391491-01.jed with jed2pld;
+ * pin names from u211.pins.
+ * Pin names from the A3640 rev 3.1 schematic, sheet 4. The schematic shows a PLCC28
+ * part; the numbers here are the DIP24 pins used by the JEDEC file.
+ * Scott Schaeffer's start.pld in this directory (11/24/89) is an earlier version of
+ * this part: same pinout, but its START/TCI logic differs from the 391491-01 dump.
+ * CUPL names cannot start with a digit: _040RSTI is RSTI_040, _040IPL(n) is IPLn_040.
+ * '/' marks active-low signals (schematic '_' prefix).
+ */
+
+PIN 1  = BCLK;            /* not used by the logic */
+PIN 2  = !AS040;
+PIN 3  = !RCIIN;
+PIN 4  = !TA;
+PIN 5  = !TEA;
+PIN 6  = !RAVEC;
+PIN 7  = !BGACK040;
+PIN 8  = !TS;
+PIN 9  = !RSTI_040;
+PIN 10 = !IPL2;
+PIN 11 = !IPL1;
+PIN 13 = !IPL0;
+PIN 14 = !IPL2_040;
+PIN 15 = !IPL1_040;
+PIN 16 = !IPL0_040;
+PIN 17 = !TEND;
+PIN 18 = !CYCPEND;
+PIN 19 = !START;
+PIN 20 = !TCI;
+PIN 21 = !AVEC040;        /* pins 22, 23 not connected */
+
+AVEC040.d = AS040 & !AVEC040 & RAVEC
+    # AVEC040 & !TA & !TEA & !RSTI_040;
+AVEC040.oe = 'b'1;
+TCI.d = AS040 & RCIIN & !TCI
+    # !TA & TCI & !TEA & !RSTI_040;
+TCI.oe = 'b'1;
+START = BGACK040 & TS
+    # CYCPEND & BGACK040;
+START.oe = 'b'1;
+CYCPEND.d = !BGACK040 & TS
+    # CYCPEND & !BGACK040;
+CYCPEND.oe = 'b'1;
+TEND.d = !TA & !TEA & TEND & !RSTI_040
+    # !TEND & TS;
+TEND.oe = 'b'1;
+IPL0_040 = !RSTI_040 & IPL0;
+IPL0_040.oe = 'b'1;
+IPL1_040 = !RSTI_040 & IPL1;
+IPL1_040.oe = 'b'1;
+IPL2_040 = !RSTI_040 & IPL2;
+IPL2_040.oe = 'b'1;

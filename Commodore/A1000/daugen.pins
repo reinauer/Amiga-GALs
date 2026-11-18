@@ -1,0 +1,12 @@
+#@ Name      DAUGEN
+#@ PartNo    252128-03
+#@ Revision  02
+#@ Date      15-MAY-85
+#@ Assembly  A1000 RAMROM (WCS) daughterboard
+#@ Location  DAUGEN
+#@ Title     RAM/ROM decode and enables (PAL16L8)
+# Pin names from the PALASM pin list in A1000_Pals.pdf (Commodore-Amiga, 1985,
+# marked PRELIMINARY; the dump may differ from the listed equations).
+# '/' marks active-low signals, as in the PALASM listing.
+A23:1  A22:2  A21:3  /AS:4  /DBR:5  OVL:6  /OVR:7  XRDY:8  /C3:9
+/C1:11  /CNT:12  /RE:13  DAE:14  /NC15:15  A19:16  /DTACK:17  A20:18  /ROME:19

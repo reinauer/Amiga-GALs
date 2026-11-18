@@ -1,0 +1,19 @@
+#@ Name      XU1
+#@ PartNo    391679-01
+#@ Assembly  A1200 rev 2B
+#@ Location  XU1
+#@ Title     Optional ROM fixes: 32-bit ROM termination, no DSACK on INTACK, fast ROM OE (16R4 footprint, GAL16V8)
+# Pin names from the A1200 rev 2B schematic, sheet 11 (symbol pin names in brackets
+# where they differ from the net).  The sheet lists the problems addressed:
+#   1) 32-bit termination for ROM  2) inhibit _DSACK for INTACK  3) generate fast ROM OE.
+# '/' marks active-low signals (schematic '_' prefix).
+CPUCLK:1
+/AS:2  /ROMEN:3  FC1:4  FC0:5  /CC_ENA:6  A16:7  /DSACK_1:8
+OPTION:9              # jumper XJ1 to GND, XR1 1K pull-up
+/OE:11                # wired to pin 18 (_OEO)
+/DSACK_0:12  /CB_ENA:13
+Q0:14                 # state register, NC on the board
+XRDY:15               # symbol pin name Q1
+NC0:16  NC1:17        # not connected
+/OEO:18               # drives /OE (pin 11)
+/ROMOE:19             # to the ROMs via R596 (alternative to the Gayle _OE)

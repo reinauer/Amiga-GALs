@@ -1,0 +1,65 @@
+Name     U602;
+PartNo   ;
+Date     ;
+Revision 01;
+Designer Commodore;
+Company  Commodore;
+Assembly A2386SX rev 1.0;
+Location U602;
+Device   p20l8;
+
+/*
+ * ISA I/O decode: keyboard controller, floppy controller, local data buffer (PAL20L8)
+ *
+ * Recovered from the JEDEC dump U602.jed with jed2pld;
+ * pin names from u602.pins.
+ * Pin names from the A1k reverse-engineered A2386 schematic (rev 1.35, GONZO/A1k, 25.01.2023,
+ * amigawiki 2023_01_25_a2386.pdf), sheet 7.
+ * N$ nets (unnamed in the schematic) are named after the pin they connect to.
+ * '/' marks active-low signals (schematic overline).
+ */
+
+PIN 1  = SA1;
+PIN 2  = SA2;
+PIN 3  = SA3;
+PIN 4  = SA4;
+PIN 5  = !PPICS;          /* U201 PPISC */
+PIN 6  = !FDCCS;          /* U202 */
+PIN 7  = AEN;
+PIN 8  = !SMEMR;
+PIN 9  = !SMEMW;          /* not used by the logic */
+PIN 10 = !IOR;
+PIN 11 = !IOW;
+PIN 13 = PU201;
+PIN 14 = !LDEN;
+PIN 15 = !IOR_COMBO;      /* to U202 */
+PIN 16 = RP37A;           /* to U417 pin 23 */
+PIN 17 = FDLDCR;
+PIN 18 = FDLDOR;
+PIN 19 = FDCS;            /* 37C65 LDCR, LDOR, /CS */
+PIN 20 = KBCS;            /* 8042 /CS */
+PIN 21 = XDBUF_EN;        /* U603 (74F245) /G (net N$8885) */
+PIN 22 = XDBUF_DIR;       /* U603 DIR (net N$8901) */
+PIN 23 = !UDEN;
+
+!XDBUF_DIR = SMEMR
+    # !AEN & IOR;
+XDBUF_DIR.oe = 'b'1;
+!XDBUF_EN = LDEN
+    # UDEN
+    # !KBCS & IOR
+    # !KBCS & IOW;
+XDBUF_EN.oe = 'b'1;
+!KBCS = !SA4 & PPICS;
+KBCS.oe = 'b'1;
+!FDCS = SA2 & !SA1 & !SA3 & FDCCS & !PU201;
+FDCS.oe = 'b'1;
+!FDLDOR = !SA2 & SA1 & !SA3 & FDCCS & !PU201;
+FDLDOR.oe = 'b'1;
+!FDLDCR = SA2 & SA1 & !SA3 & FDCCS & !PU201;
+FDLDCR.oe = 'b'1;
+!RP37A = !SA2 & SA1 & SA3 & SA4 & !AEN & IOR;
+RP37A.oe = 'b'1;
+IOR_COMBO = !PPICS & IOR
+    # SA4 & IOR;
+IOR_COMBO.oe = 'b'1;

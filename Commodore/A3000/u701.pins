@@ -1,0 +1,15 @@
+#@ Name      U701
+#@ PartNo    390528-02
+#@ Assembly  A3000 rev 9
+#@ Location  U701
+#@ Title     Interrupt priority latch and bus grant gating (PAL16R4A)
+# Pin names from the A3000 rev 9 schematic, sheet 14 (amigawiki vector edition).
+# '/' marks active-low signals (schematic '_' prefix).
+I7M:1
+/CIPL0:2  /CIPL1:3  /CIPL2:4
+/PINT1:5  /PINT4:6  /PINT5:7  /PINT7:8
+/INTENA:9
+/OE:11                # tied to GND
+/BG:12    /BG30:13    # pin 14 (Q3) not connected
+/IPL2:15  /IPL1:16  /IPL0:17
+/BOSS:18  /CBR:19

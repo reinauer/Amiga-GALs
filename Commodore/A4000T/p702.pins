@@ -1,0 +1,15 @@
+#@ Name      P702
+#@ PartNo    391475-01
+#@ Assembly  A4000T rev 4.1
+#@ Location  P702
+#@ Title     Zorro: Zorro II/III address space decode (PAL16L8, same part as A4000 U714)
+# Pin names from the A4000T rev 4.1 schematic, sheet 13 (PLCC20).
+# Pins 3-9,11 are EAD24..31 here; the A4000 schematic calls the same Zorro
+# contacts ED8..ED15 (Zorro II D8..D15 = Zorro III AD24..AD31), hence the double names.
+# '/' marks active-low signals (schematic '_' prefix).
+EAD22:1  EAD23:2
+EAD24_ED8:3  EAD25_ED9:4  EAD26_ED10:5  EAD27_ED11:6
+EAD28_ED12:7  EAD29_ED13:8  EAD30_ED14:9  EAD31_ED15:11
+/MEMZ2:12  /IOZ2:13  /CCS:14
+EAD18:15  EAD19:16  EAD20:17  EAD21:18
+/ADDRZ3:19

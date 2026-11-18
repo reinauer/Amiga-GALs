@@ -1,0 +1,11 @@
+#@ Name      P212
+#@ PartNo    391732-01
+#@ Assembly  A4000T rev 4.1
+#@ Location  P212
+#@ Title     RASCAS8: chip RAM CAS generation (PAL16L8)
+# Pin names from the A4000T rev 4.1 schematic, sheet 5 (PLCC20, same numbering as DIP20).
+# '/' marks active-low signals (schematic '_' prefix).
+/CCCAS:1  DRA0:2  /LLDS:3  /LMDS:4  /UMDS:5  /UUDS:6  C3:7  C1:8  /CDAC:9
+/CCRAS:11             # pins 12 and 19 not connected
+/CBLIT:13  /CWE:14
+/CCAS0:15  /CCAS1:16  /CCAS2:17  /CCAS3:18   # via R212A..D

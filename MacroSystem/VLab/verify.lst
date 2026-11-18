@@ -1,0 +1,5 @@
+# source              device   reference dump
+vlab_top_left.pld     g16v8ms  vlab_top_left.jed
+vlab_top_right.pld    g16v8ma  vlab_top_right.jed
+vlab_down_left.pld    g16v8ma  vlab_down_left.jed
+vlab_down_right.pld   g16v8ms  vlab_down_right.jed

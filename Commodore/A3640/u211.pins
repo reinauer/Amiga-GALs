@@ -1,0 +1,16 @@
+#@ Name      U211
+#@ PartNo    391491-01
+#@ Assembly  A3640 rev 3.1
+#@ Location  U211
+#@ Title     START: 68040 bus translator, TCI/AVEC/TEND/START generation and IPL buffering (GAL22V10)
+# Pin names from the A3640 rev 3.1 schematic, sheet 4. The schematic shows a PLCC28
+# part; the numbers here are the DIP24 pins used by the JEDEC file.
+# Scott Schaeffer's start.pld in this directory (11/24/89) is an earlier version of
+# this part: same pinout, but its START/TCI logic differs from the 391491-01 dump.
+# CUPL names cannot start with a digit: _040RSTI is RSTI_040, _040IPL(n) is IPLn_040.
+# '/' marks active-low signals (schematic '_' prefix).
+BCLK:1
+/AS040:2  /RCIIN:3  /TA:4  /TEA:5  /RAVEC:6  /BGACK040:7  /TS:8  /RSTI_040:9
+/IPL2:10  /IPL1:11  /IPL0:13
+/IPL2_040:14  /IPL1_040:15  /IPL0_040:16
+/TEND:17  /CYCPEND:18  /START:19  /TCI:20  /AVEC040:21   # pins 22, 23 not connected

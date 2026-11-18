@@ -1,0 +1,12 @@
+#@ Name      DPALEN
+#@ PartNo    252128-01
+#@ Revision  02
+#@ Date      15-MAY-85
+#@ Assembly  A1000 RAMROM (WCS) daughterboard
+#@ Location  DPALEN
+#@ Title     RAM/ROM enables, DTACK and VPA (PAL16L8); RAMROM version of the main board PALEN
+# Pin names from the PALASM pin list in A1000_Pals.pdf (Commodore-Amiga, 1985,
+# marked PRELIMINARY; the dump may differ from the listed equations).
+# '/' marks active-low signals, as in the PALASM listing.
+A23:1  A22:2  A21:3  /AS:4  /DBR:5  OVL:6  /OVR:7  XRDY:8  /C3:9
+/C1:11  /VPA:12  /MYRAME:13  /DAE:14  /RGAE:15  /RE:16  /DTACK:17  /BLS:18  NC19:19

@@ -1,0 +1,18 @@
+#@ Name      U212
+#@ PartNo    391478-01
+#@ Assembly  A4000 rev B
+#@ Location  U212
+#@ Title     RASCAS: chip RAM RAS/CAS generation (GAL22V10)
+# Pin names from the A4000 rev B schematic, sheet 5. The schematic shows a PLCC28
+# part; the numbers here are the DIP24 pins used by the JEDEC file.
+# '/' marks active-low signals (schematic '_' prefix).
+DRA10:1
+/CCCAS:2  /LLDS:3  /LMDS:4  /UMDS:5  /UUDS:6
+C3:7  C1:8  /CDAC:9  /CWE:10
+CHIPRAM_SIZE:11       # jumper J213, 2M/8M chip RAM
+DRA0:13
+/CBLIT:14             # pin 15 not connected
+CMA9:16               # via R237
+/CRAS1:17  /CRAS0:18
+/CCAS3:19  /CCAS2:20  /CCAS1:21  /CCAS0:22   # via R231..R234
+/CCRAS:23
