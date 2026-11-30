@@ -1,0 +1,148 @@
+title: A2065_U17
+date: 2026-11-30 09:13:33
+device: GAL20V8
+socket: dip24
+firmware: Version 0.3 built 2026-11-29 22:46:39
+timing: settle 1 us, power off 20 ms, on 2 ms
+clock edge: pins follow the GAL, clock driven directly, one pin per write
+sweeps of clock edges: run twice
+pin 13: held low and read alone, if clock edges change the chip
+jumpers: VCC on socket [28], GND on socket [12], supply 4712 mV
+jumper detection: jumpers: GND rail on, Pin1 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin2 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin3 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin4 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin5 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin6 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin7 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin8 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin9 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin10 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin11 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin12 high: VCC rail 6 mV, pin reads 0: GND
+jumper detection: jumpers: GND rail on, Pin13 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin14 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin15 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin16 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin17 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin18 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin19 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin20 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin21 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin22 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin23 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin24 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin25 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin26 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin27 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin28 high: VCC rail 854 mV, pin reads 0: VCC
+survey: 64
+power-up walk: combinational [16, 17, 18, 19, 20, 21, 22] (tri-state [16, 17, 20]), state candidates [15] (never driven [])
+enumerated pins (16): [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 17, 20, 23]
+1 states reachable from power-up; inputs [], registered [], combinational [16, 17, 18, 19, 20, 21, 22, 15]
+clocking never changes the state: combinational design, enumerating pin 1 as an input
+power-up walk: combinational [15, 16, 17, 18, 19, 20, 21, 22] (tri-state [16, 17, 20]), state candidates [] (never driven [])
+enumerated pins (17): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 17, 20, 23]
+1 states reachable from power-up; inputs [], registered [], combinational [15, 16, 17, 18, 19, 20, 21, 22]
+pin 21 needs 8 product terms over the inputs, more than its 7: 5 with the pins of 18, 19
+pin 22 needs 8 product terms over the inputs, more than its 7: 5 with the pins of 18, 19
+
+state   W=()  path []
+
+Name A2065_U17; Partno x; Date x; Revision 1; Designer galre; Company x; Assembly x; Location x;
+Device g20v8;
+
+/* Recovered by galre from captures of the chip.
+   Compile with: cupl -jaxm4 A2065_U17.pld */
+
+Pin 1 = P1;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 10 = P10;
+Pin 11 = P11;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+Pin 20 = P20;
+Pin 21 = P21;
+Pin 22 = P22;
+Pin 23 = P23;
+
+!P15 = P1 & !P3 & !P6
+    # P1 & P11 & !P13;
+P16 = P8;
+P16.oe = !P1 & P2 & P11 & !P13;
+!P17 = P4 & !P10 & P11
+    # P4 & !P9 & P11;
+P17.oe = !P13;
+!P18 = !P2 & !P3 & P4 & !P10 & P11 & !P13 & P16
+    # P1 & !P3 & P4 & !P10 & P11 & !P13 & P16
+    # !P2 & !P3 & P4 & !P9 & P11 & !P13 & P16
+    # P1 & !P3 & P4 & !P9 & P11 & !P13 & P16
+    # P4 & P8 & !P10 & P11 & !P13
+    # P4 & P8 & !P9 & P11 & !P13
+    # !P3 & P13 & P16 & !P17;
+!P19 = !P1 & P2 & P11 & !P13;
+!P20 = !P3 & P13 & !P17
+    # P4 & !P13;
+P20.oe = !(!P1 & P2 & P11 & !P13);
+!P21 = P4 & P5 & !P8 & !P9 & !P13
+    # !P3 & P4 & !P10 & P11 & !P13 & !P23 & P18
+    # !P3 & P4 & !P9 & P11 & !P13 & !P23 & P18
+    # !P3 & P13 & !P17 & !P23 & P18
+    # !P3 & !P16 & !P23 & !P18 & P19;
+!P22 = P4 & P5 & !P8 & !P10 & !P13
+    # !P3 & P4 & !P10 & P11 & !P13 & !P14 & P18
+    # !P3 & P4 & !P9 & P11 & !P13 & !P14 & P18
+    # !P3 & P13 & !P14 & !P17 & P18
+    # !P3 & !P14 & !P16 & !P18 & P19;
+
+board work: {'io': 45222124, 'power_cycles': 32, 'clocks': 131336, 'ret_ok': 0, 'ret_fail': 0, 'bytes': 177996552, 'runs': 32}; about 410 s on a Brutus-28
+analysis 1082.3 s
+CUPL did not produce /home/stepan/GALs/a2065-u17/A2065_U17.jed:
+
+
+LinCUPL 6.0 cupl: Universal Compiler for Programmable Logic
+
+Copyright (c) 2026 LinCUPL team
+
+
+preprocess
+
+time: 0 secs
+
+parse
+
+time: 0 secs
+
+expand
+
+time: 0 secs
+
+minimize
+
+time: 0 secs
+
+fusemap
+
+[0006cc] excessive number of product terms:  P20.oe
+time: 0 secs
+
+Total time: 0 secs
+
+
+CUPL errors encountered!
+Normal exit
+Error Code = 1
+
+

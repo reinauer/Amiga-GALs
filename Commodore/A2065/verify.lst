@@ -1,0 +1,4 @@
+# source  device   reference (rebuilt by galre from captures of the chip, not a fuse read)
+u25.pld   g20v8ms  u25_galre.jed
+u17.pld   g20v8ma  u17_galre.jed
+u19.pld   g16v8ma  u19_galre.jed

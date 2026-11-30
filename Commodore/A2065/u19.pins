@@ -1,0 +1,39 @@
+#@ Name      U19
+#@ Assembly  A2065 rev 2
+#@ Location  U19
+#@ Title     AutoConfig: base address latch, CONFIGOUT, ID PROM select (PAL16L8B)
+# What it does
+#
+# U19 runs the board's AutoConfig. It has no registers or clock; SATL and
+# _CONFIGOUT are latches built from its own feedback.
+#
+# - IDP enables U4, the 27S21 AutoConfig PROM (its _E2), for an Amiga access
+#   (ABE, BSEL, ASD1) to the first 16K of the board (IA15 and IA14 low).
+# - SATL is the G (latch enable) of U14, the 74LS373 that holds the board's
+#   base address from the data bus. It is high (transparent) after reset.
+#   An Amiga write (SWR, ABE, BSEL) to offset $48, ec_BaseAddress (IA15 and
+#   IA14 low, IA6..IA1 = 100100; IA13..IA7 are not decoded), takes it low,
+#   and it stays low until RESET: U14 keeps the address written there.
+# - CONFIGOUT (to the next board, and U14's _OC: U14 drives the address
+#   only once the board is configured) follows SATL, but while ASD1 is high
+#   it holds: it comes on when the write to $48 ends, not during it.
+# - SLAVE (the Zorro _SLAVE) is BSEL, but not during RESET.
+# - Pin 19 is IA14 inverted, the schematic's _IA14.
+#
+# u19_galre.jed is not a fuse read: galre (brutus28 galtools) rebuilt it on
+# a Brutus-28 from black-box captures of the chip, read as a GAL16V8 (the
+# PAL16L8 architecture): 46 walks over all 8192 combinations of the 13 input
+# pins, which also showed the two latches (2026-11-30). The JED matches every
+# capture. Its latch equations keep product terms (P14: ASD1 & CONFIGOUT;
+# P16: the hold term) that only keep the latch from glitching; CUPL's
+# minimiser would remove them, so do not minimise this design.
+#
+# Pin names from the A2065 rev 2 schematic (amigawiki.org A2065_R2.pdf, page 3),
+# each input traced through the PDF's vector drawing to its source.
+# '/' marks active-low signals (schematic '_' prefix).
+# Pins 1, 2, 6-9, 11 and 15 are entries 15, 14, 6, 5, 4, 3, 2 and 1 of the
+# IA(15:1) bus. Pin 13 (ASD1) and pin 15 (IA1) are I/O pins used as inputs.
+# Pin 19 is the schematic's _IA14; named IA14_OUT here, as IA14 is pin 2.
+IA15:1  IA14:2  BSEL:3  /ABE:4  /SWR:5  IA6:6  IA5:7  IA4:8  IA3:9  IA2:11
+ASD1:13  IA1:15  /RESET:18
+/SLAVE:12  /CONFIGOUT:14  SATL:16  /IDP:17  /IA14_OUT:19

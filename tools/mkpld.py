@@ -132,10 +132,14 @@ def main():
     if 'title' in hdr:
         lines.append(f" * {hdr['title']}")
         lines.append(" *")
-    lines.append(f" * Recovered from the JEDEC dump {os.path.basename(jed)} with jed2pld;")
-    lines.append(f" * pin names from {os.path.basename(pins)}.")
+    # The pin file's notes (e.g. a description of what the chip does) come
+    # first, where a reader starts; where the source came from goes last.
     for n in notes:
         lines.append(f" * {n}" if n else " *")
+    if notes:
+        lines.append(" *")
+    lines.append(f" * Recovered from the JEDEC dump {os.path.basename(jed)} with jed2pld;")
+    lines.append(f" * pin names from {os.path.basename(pins)}.")
     lines.append(" */")
     lines.append("")
     open(out, 'w').write('\n'.join(lines) + '\n' + rest)

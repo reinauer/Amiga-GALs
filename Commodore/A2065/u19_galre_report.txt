@@ -1,0 +1,86 @@
+title: A2065_U19
+date: 2026-11-30 09:49:14
+device: GAL16V8
+socket: dip20
+firmware: Version 0.3 built 2026-11-29 22:46:39
+timing: settle 1 us, power off 20 ms, on 2 ms
+clock edge: pins follow the GAL, clock driven directly, one pin per write
+sweeps of clock edges: run twice
+pin 11: held low and read alone, if clock edges change the chip
+jumpers: VCC on socket [28], GND on socket [10], supply 4664 mV
+jumper detection: jumpers: GND rail on, Pin1 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin2 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin3 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin4 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin5 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin6 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin7 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin8 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin9 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin10 high: VCC rail 3 mV, pin reads 0: GND
+jumper detection: jumpers: GND rail on, Pin11 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin12 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin13 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin14 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin15 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin16 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin17 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin18 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin19 high: VCC rail 0 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin20 high: VCC rail 70 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin21 high: VCC rail 84 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin22 high: VCC rail 79 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin23 high: VCC rail 82 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin24 high: VCC rail 77 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin25 high: VCC rail 82 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin26 high: VCC rail 78 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin27 high: VCC rail 82 mV, pin reads 1
+jumper detection: jumpers: GND rail on, Pin28 high: VCC rail 1125 mV, pin reads 0: VCC
+survey: 64
+asynchronous behaviour: pins 14, 16 read differently when the inputs are walked in descending order (10532 of 131072 input vectors, the first P2=0 P3=0 P4=0 P5=0 P6=0 P7=0 P8=0 P9=0 P11=0 P12=0 P13=0 P14=0 P15=0 P16=0 P17=0 P18=1 P19=0): the chip holds state without a clock, like a latch built from combinational feedback
+trying latches built from combinational feedback
+latch model: inputs [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 18], outputs [12, 14, 16, 17, 19]
+latch model: latch pins [14, 16], combinational [12, 17, 19], from 46 walks
+
+
+Name A2065_U19; Partno x; Date x; Revision 1; Designer galre; Company x; Assembly x; Location x;
+Device g16v8;
+
+/* Recovered by galre from captures of the chip.
+   Compile with: cupl -jaxm4 A2065_U19.pld */
+
+Pin 1 = P1;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 11 = P11;
+Pin 12 = P12;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P14, P16] = 0;
+
+!P12 = P3 & P18;
+P14 = P13 & P14
+    # P16;
+!P16 = !P1 & !P2 & P3 & !P4 & !P5 & P6 & !P7 & !P8 & P9 & !P11 & !P15 & P18
+    # P18 & !P16;
+!P17 = !P1 & !P2 & P3 & !P4 & P13 & P18;
+P19 = !P2;
+
+board work: {'io': 1442692, 'power_cycles': 65, 'clocks': 80, 'ret_ok': 0, 'ret_fail': 0, 'bytes': 5767472, 'runs': 65}; about 15 s on a Brutus-28
+analysis 87.8 s
+A2065_U19.jed against the captures (46 walks x 8192 input vectors): identical
+csim on the source, 400 random vectors from the JED: agrees

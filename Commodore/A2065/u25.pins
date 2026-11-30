@@ -1,0 +1,52 @@
+#@ Name      U25
+#@ Assembly  A2065 rev 2
+#@ Location  U25
+#@ Title     Buffer RAM arbitration (Amiga / LANCE) and Amiga access cycles (PAL20R6A)
+# What it does
+#
+# U25 shares the board's buffer RAM between the Amiga (Zorro II accesses to
+# the board) and the LANCE (Am7990, bus master), clocked by 7M.
+#
+# Arbitration. The LANCE asks for the bus with _HOLD (its pin 17) and is
+# granted it with _LANCE (to its _HLDA, pin 19).
+# - HOLD_DELAY (pin 17, not connected on the board) is _HOLD one clock later.
+# - ABE (the Amiga side has the RAM) is on after reset. It goes off one
+#   clock after HOLD_DELAY while the board is not selected (BSEL low), so an
+#   Amiga access in progress keeps the RAM. It stays off while HOLD_DELAY
+#   or LANCE is on.
+# - LANCE goes on one clock after ABE went off while HOLD_DELAY is still on,
+#   and off one clock after HOLD_DELAY drops. ABE comes back one clock after
+#   LANCE went off, so the two never overlap.
+#
+# Amiga accesses (BSEL: board selected, ASD1: address strobe delayed by U9).
+# - WAIT holds the Amiga off while ABE is off, and while the LANCE is asking
+#   and the board is not selected, so an access starting then waits.
+# - ENDCYC ends the access one clock after BSEL and ASD1 with WAIT off.
+# - SWR, the write strobe, comes one clock after a write (READ low) with
+#   ABE on, WAIT off, BSEL and ASD1.
+# - DBE (not registered) enables the data buffers while ABE, BSEL and ASD1
+#   are on, _BUDS or _BLDS is active and _BERR is not.
+# - _RESET forces ABE on and WAIT, LANCE, SWR and DBE off.
+# - _BERR is only read: U25 never drives pin 15.
+# - A23..A19 (pins 2-6) are wired to the chip but its logic does not use
+#   them.
+#
+# u25_galre.jed is not a fuse read: galre (brutus28 galtools) rebuilt it on
+# a Brutus-28 from black-box captures of the chip, read as a GAL20V8 (the
+# PAL20R6 architecture) with /OE (pin 13) held low as on the board. It
+# matches every capture: all 15 states reachable from power-up, each with
+# all 8192 combinations of the 13 input pins (2026-11-29).
+#
+# Pin names from the A2065 rev 2 schematic (amigawiki.org A2065_R2.pdf, page 3).
+# '/' marks active-low signals (schematic '_' prefix).
+# Pins 2-6 come off the address bus that also feeds the U22 74F521 board
+# address comparator (entries 16-23 there), entries 23..19 here: A23..A19.
+# Pin 13 (/OE of the registered outputs) is tied to GND through R17 (2.2K).
+# Pin 17 (registered) is not connected on the board; named here for what
+# its register holds: _HOLD one 7M clock later.
+# Pin 1 is the schematic's 7M (CUPL names cannot start with a digit).
+CLK7M:1
+A23:2  A22:3  A21:4  A20:5  A19:6
+/BUDS:7  BSEL:8  /BLDS:9  /HOLD:10  /RESET:11
+ASD1:14  READ:23
+/BERR:15  /ENDCYC:16  /HOLD_DELAY:17  /WAIT:18  /ABE:19  /LANCE:20  /SWR:21  /DBE:22

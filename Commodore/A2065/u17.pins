@@ -1,0 +1,56 @@
+#@ Name      U17
+#@ Assembly  A2065 rev 2
+#@ Location  U17
+#@ Title     Buffer RAM and LANCE strobes and selects (PAL20L8A)
+# What it does
+#
+# U17 makes the strobes for the board's buffer RAM and the LANCE (Am7990)
+# for whichever side U25 gave the bus to: the Amiga (_ABE) or the LANCE
+# (_LANCE). It has no registers or clock.
+#
+# Amiga side (ABE; BSEL: board selected, ASD1: delayed address strobe):
+# - IA15 picks the RAM (RAME), IA14 with IA15 low the LANCE's registers
+#   (LCS, to the LANCE's _CS).
+# - LDAS (to the LANCE's _DAS) is ASD1 with BSEL and a byte strobe. U17
+#   drives it only while ABE; otherwise the LANCE drives _DAS itself.
+# - LREAD (the LANCE's READ) is the Amiga's READ while LCS; otherwise the
+#   LANCE drives it.
+# - RD on a read with ASD1, BSEL and a byte strobe, HWR and LWR (one per
+#   byte, from _BUDS and _BLDS) on a write with ASD1 until U25 asserts
+#   ENDCYC. The write strobes do not look at BSEL.
+# - LRDY (the LANCE's _READY) follows ASD1. U17 lets go of it while LCS,
+#   when the LANCE answers the Amiga on _READY itself.
+#
+# LANCE side (LANCE, the bus grant from U25):
+# - RAME with IA15 while ALE is low (the address is latched).
+# - RD while LDAS and LREAD (the LANCE reads), HWR and LWR while LDAS and
+#   not LREAD, per byte from _LUDS and _LLDS. LRDY answers LDAS at once.
+# - HWR and LWR have one more term (LANCE, not LREAD, RD): RD with the
+#   LANCE writing needs ABE too, which U25 never asserts with LANCE, so it
+#   does not happen on the board.
+#
+# _SRDY (pin 7) is wired to the chip but its logic does not use it.
+#
+# u17_galre.jed is not a fuse read: galre (brutus28 galtools) captured the
+# chip on a Brutus-28 as a GAL20V8 (the PAL20L8 architecture), all 8192
+# combinations of the 13 input pins, with each output that lets go read
+# back as an input (2026-11-30). Its own equations did not fit a PAL20L8
+# (u17_galre_report.txt): it wrote the enable of pin 20 as the complement
+# of the LCS term, and never reads pin 17 back where U17 drives it. Here
+# LRDY.oe = !LCS and LREAD.oe = LCS read pin 19 back, RD, HWR and LWR read
+# LDAS back (7 terms down to 3 in RD), and the JED from that source
+# matches every capture. The check catches a wrong enable on pin 20.
+#
+# Pin names from the A2065 rev 2 schematic (amigawiki.org A2065_R2.pdf, page 3),
+# each input traced through the PDF's vector drawing to its source.
+# '/' marks active-low signals (schematic '_' prefix).
+# Pins 1 and 2 are entries 15 and 14 of the IA(15:1) bus (not A(23:1)).
+# Pin 3 is U25 pin 20 (_LANCE), pin 5 U25 pin 16 (_ENDCYC), pin 13 U25 pin 19
+# (_ABE). Pin 4 ASD1 is the Q of U9's first 74F74. Pin 7 is _SRDY, the Q of
+# U9's second 74F74 (D = _LRDY, preset by _WAIT); U5 (74F38) gates it with
+# BSEL onto XRDY.
+# Pin 8 is READ, as U25 pin 23. Pins 16 (LREAD) and 20 (_LRDY) are drawn as
+# bidirectional: they go to the LANCE's READ and _READY pins.
+IA15:1  IA14:2  /LANCE:3  ASD1:4  /ENDCYC:5  ALE:6  /SRDY:7  READ:8
+/BUDS:9  /BLDS:10  BSEL:11  /ABE:13  /LLDS:14  /LUDS:23
+/RAME:15  LREAD:16  /LDAS:17  /RD:18  /LCS:19  /LRDY:20  /HWR:21  /LWR:22
