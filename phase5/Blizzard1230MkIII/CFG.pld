@@ -1,0 +1,45 @@
+Name     CFG;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g16v8;
+
+/* Recovered by galre from captures of the chip.
+   Compile with: cupl -jaxm4 CFG.pld */
+
+Pin 1 = P1;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 11 = P11;
+Pin 12 = P12;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P16, P17] = 0;
+
+P12 = 'b'0;
+P12.oe = !P1 & P2 & P3 & !P4 & P5 & P6 & !P15;
+P16 = !P1 & P16
+    # P17;
+!P17 = !P1 & !P2 & P3 & !P4 & P6 & !P7 & !P8 & P9 & !P11 & !P13 & P14 & !P15
+    # P6 & !P17;
+!P18 = !P1 & P2 & P3 & !P4 & P5 & P6 & !P15;
+!P19 = !P1 & P3 & !P4 & !P5 & P6
+    # !P1 & P3 & !P4 & P6 & P15;

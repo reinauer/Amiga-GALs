@@ -1,0 +1,85 @@
+Name     RAS;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g16v8;
+
+/* Recovered by galre from captures of the chip.
+   Compile with: cupl -jaxm4 RAS.pld */
+
+Pin 1 = CLK;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 12 = P12;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P16, P17] = 0;
+
+/* Not seen on the chip, for no walk tried gets there (a term may lack a
+   literal): !P16 by !P12 & !P18 by itself; !P16 by !P2 & P3 & !P7 & P13 &
+   !P16 with P12 low; !P16 by !P2 & P3 & !P7 & P13 & !P16 with P14 low;
+   !P16 by !P2 & P3 & !P7 & P13 & !P16 with P15 low; !P17 by !P12 & !P18 by
+   itself; !P17 by !P2 & P3 & !P7 & P13 & !P17 with P12 low; !P17 by !P2 &
+   P3 & !P7 & P13 & !P17 with P14 low; !P17 by !P2 & P3 & !P7 & P13 & !P17
+   with P15 low. */
+
+/* Targeted probe of the 8 unseen terms, 2026-12-09 (see RAS.md):
+   - !P16 by !P12 & !P18, and !P17 by !P12 & !P18 ("by itself"): REAL, CONFIRMED
+     on the chip.  In the reachable states 01110/01100 (P12=0,P18=0) the chip
+     drives P16/P17 low; clocking 01111 (P18=1) -> 01110 (P18=0) flips both from
+     high to low, so !P12 & !P18 is the cause.  galre could not confirm them by
+     its single-input-change method because the literals P12,P18 are register
+     bits it can only change by clocking.
+   - the six "with P12/P14/P15 low" hold terms: genuine DON'T-CARES.  A
+     latch-aware reachability search reproduced galre's exact 19 (register +
+     latch) states; none hold P16/P17 low in states 01111/11101/11011, so these
+     terms govern configurations the machine never enters.  The chip agrees
+     (P16/P17 stay high there, 0/32 mismatches vs the model). */
+
+!P12.d = P12 & P13 & !P15
+    # !P12 & P13 & P15;
+P13.d = P13 & !P15 & P18
+    # !P13 & P14 & P15 & P18
+    # !P12 & P15
+    # !P5 & P13 & P15
+    # P6 & P13 & P15;
+P14.d = !P16 & !P17
+    # P7 & P14
+    # P16 & P17;
+!P15.d = !P12 & P15 & !P18
+    # P4 & P7 & P12 & P14 & P15
+    # P4 & !P13 & P14 & P15
+    # !P13 & !P18;
+!P16 = !P2 & P3 & !P7 & P8 & !P9 & P12 & P13 & P14 & P15
+    # !P2 & P3 & !P7 & P13 & !P16
+    # !P12 & !P18
+    # !P18 & !P16;
+!P17 = !P2 & P3 & !P7 & !P8 & !P9 & P12 & P13 & P14 & P15
+    # !P2 & P3 & !P7 & P13 & !P17
+    # !P12 & !P18
+    # !P18 & !P17;
+!P18.d = !P2 & P3 & !P5 & !P7 & P13 & P15
+    # !P2 & P3 & P6 & !P7 & P13 & P15
+    # !P2 & P3 & !P7 & P13 & P15 & P18
+    # !P13 & P15 & !P18
+    # !P12;
+P19 = !P2 & P3
+    # P7;

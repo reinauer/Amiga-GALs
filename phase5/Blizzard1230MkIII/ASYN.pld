@@ -1,0 +1,67 @@
+Name     ASYN;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g16v8;
+
+/* Recovered by galre from captures of the chip.
+   Compile with: cupl -jaxm4 ASYN.pld */
+
+Pin 1 = CLK;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 12 = P12;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P12, P13, P14, P15] = 0;
+
+/* The walks never reached this term, so galre first wrote it as a guess:
+   !P15 by !P2 & !P4 & !P6 & !P9 & !P16 & !P17.  A targeted run CONFIRMED it on
+   the chip (2026-12-08): a 3-clock path (P4=1; then P2=0,P4=0,P6=1; then
+   P2=0,P4=0,P6=0) reaches register state P16=0,P17=0, and there at
+   P2=P4=P6=P9=0 the chip drives P15 low exactly as predicted, stable over 3
+   reads. The term is real. */
+
+!P12 = !P2 & P6 & !P7 & !P8 & !P9 & !P16 & !P18
+    # !P2 & !P5 & !P9 & P16 & P18 & P13
+    # !P2 & P6 & !P8 & P18
+    # !P2 & !P12;
+P12.oe = !P15;
+!P13 = !P2 & P5 & !P9 & P16 & P18 & P12
+    # !P2 & P6 & !P7 & !P16 & !P12
+    # !P2 & P6 & !P7 & P18
+    # !P2 & !P13;
+P13.oe = !P15;
+!P14 = !P2 & P3 & !P4 & P6 & !P14
+    # !P2 & P3 & !P4 & P6 & !P18;
+!P15 = !P2 & !P4 & !P6 & !P9 & !P16 & !P17
+    # !P2 & !P4 & P6 & !P9 & P16 & !P18
+    # !P4 & !P15;
+!P16.d = !P2 & !P4 & P6 & !P8 & P16 & !P19 & P12 & !P15
+    # !P2 & !P4 & P6 & !P7 & P16 & !P19 & P13
+    # !P2 & !P4 & !P6 & !P17;
+!P17.d = !P2 & !P4 & !P17 & P15
+    # !P2 & !P4 & P6 & P15;
+!P18.d = !P2 & !P4 & P6 & P16 & !P18
+    # !P2 & !P4 & P6 & P16 & !P17;
+!P19.d = !P2 & !P3 & !P4 & P6 & P16 & !P17 & !P18
+    # !P2 & P3 & !P4 & P6 & P16 & !P17 & P15
+    # !P2 & !P4 & P6 & P16 & !P19;
