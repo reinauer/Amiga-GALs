@@ -1,0 +1,98 @@
+Name     CON_20v8;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g20v8;
+
+/* FLZ3_CON, from captures of the chip on a Brutus-28 (a run of galre
+   with every input pin walked, pin 1 among them, and 45 walks for the
+   latches).
+   Compile with: cupl -jaxm4 CON_20v8.pld
+
+   No registers.  Four latches built from feedback (pins 17, 18, 21,
+   19) that follow each other on alternate levels of pin 1:
+     pin 17 goes high while pin 1 is low, pins 2, 4, 10, 11 and 14 are
+       low and pin 13 is high; it stays high while pin 13 is high and
+       pin 14 low;
+     pin 18 goes high once pin 17 is high and pin 1 high, and stays
+       high while pin 17 is;
+     pin 21 goes high once pin 18 is high and pin 1 low (pins 2, 4, 10
+       and 11 low), and stays high while pin 18 is;
+     pin 19, high at rest, goes low once pin 21 is high and pin 1
+       high, and returns when pin 21 goes low.
+   Pin 16 passes pin 10 while pin 19 is high and pin 23 while it is
+   low, and is driven only while pin 20 is low.  Pins 15, 20 and 22
+   are decodes of pins 1, 3 to 10, 14 and 23 and of pins 18 and 19.
+   Pins 14 and 23 are inputs only.
+
+   The board reads settled levels: product terms that only cover a
+   glitch (pin 16 has none here) cannot be seen.
+
+   Device: the chip's label is not known to me.
+   This is the GAL20V8 build: the logic uses the pins as a GAL20V8
+   in complex mode has them (outputs 15 to 22, of which 15 and 22
+   are read by nothing; 14 and 23 inputs), and the other chips of
+   the board with a known label are PALCE20V8H.  Pin 15 is written
+   another way than in flz3_con_galre_22v10, see below. */
+
+Pin 1 = P1;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 10 = P10;
+Pin 11 = P11;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+Pin 20 = P20;
+Pin 21 = P21;
+Pin 22 = P22;
+Pin 23 = P23;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P17, P18, P19, P21] = 0;
+
+/* Pin 15 by its inputs alone takes nine product terms, two more than
+   a GAL20V8 has (no cover of the cases the chip can reach has fewer).
+   galre wrote it with pin 20's output: the same level in every case,
+   one gate delay later where that term decides.  Whether the chip
+   does it this way cannot be seen from the outside. */
+P15 = !P4 & !P5 & !P14
+    # !P1 & !P5 & !P8 & !P14
+    # P3 & P4 & P5 & !P20
+    # P1 & !P3 & !P5 & !P14;
+P16 = P10 & P19
+    # P23 & !P19;
+P16.oe = !P20;
+P17 = !P1 & !P2 & !P4 & !P10 & !P11 & P13 & !P14
+    # P13 & !P14 & P17;
+P18 = P1 & P17
+    # P17 & P18;
+P19 = !P1 & P19
+    # !P21;
+!P20 = !P1 & P6 & !P7 & !P14 & !P23 & !P19
+    # !P1 & !P6 & P7 & !P14 & !P23 & !P19
+    # !P1 & P6 & !P7 & !P8 & !P14 & P18
+    # !P1 & !P6 & P7 & !P8 & !P14 & P18
+    # !P1 & P6 & !P7 & !P10 & !P14 & P19
+    # !P1 & !P6 & P7 & !P10 & !P14 & P19;
+P21 = !P1 & !P2 & !P4 & !P10 & !P11 & P18
+    # P18 & P21;
+!P22 = !P1 & P3 & P4 & P6 & !P7 & !P9 & !P14 & !P23 & !P19
+    # !P1 & P3 & P4 & !P6 & P7 & !P9 & !P14 & !P23 & !P19
+    # !P1 & P3 & P4 & P6 & !P7 & !P10 & !P14 & P19
+    # !P1 & P3 & P4 & !P6 & P7 & !P10 & !P14 & P19;

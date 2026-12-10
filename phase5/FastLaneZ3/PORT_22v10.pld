@@ -1,0 +1,52 @@
+Name     PORT_22v10;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g22v10;
+
+/* FLZ3_PORT, from captures of the chip on a Brutus-28 (a run of galre
+   with every one of its 14 input pins walked: 16384 input vectors).
+   Compile with: cupl -jaxm4 PORT_22v10.pld
+
+   Combinational only: eight outputs that are low for one product term
+   each, or for up to three (pins 20 and 21).  They read pins 2 to 10
+   and 23.  Pins 1, 11, 13 and 14 are read by nothing, and no output is
+   ever switched off.
+
+   This is the build for a GAL22V10, as the chip was read: its label
+   was not known.  The same equations fit a GAL20V8 (the other file). */
+
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 10 = P10;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+Pin 20 = P20;
+Pin 21 = P21;
+Pin 22 = P22;
+Pin 23 = P23;
+
+!P15 = !P2 & P3 & !P4 & P5 & !P6 & P7 & !P8 & P9 & !P10;
+!P16 = !P2 & P3 & !P4 & P5 & !P6 & P8 & P9 & P10;
+!P17 = !P2 & !P4 & P5 & !P6 & P9 & !P10;
+!P18 = !P2 & P3 & P4 & P5 & !P6 & !P8 & P9 & !P10;
+!P19 = !P2 & P3 & !P4 & P5 & !P6 & P7 & !P8 & P9 & P10;
+!P20 = !P2 & !P3 & !P6 & !P8 & !P9
+    # !P5 & !P23
+    # !P2 & !P5;
+!P21 = !P2 & !P3 & P5 & !P6 & !P8 & !P9
+    # P2 & !P5 & !P23;
+!P22 = !P2 & P3 & !P4 & P5 & !P6 & P8 & P9 & !P10;

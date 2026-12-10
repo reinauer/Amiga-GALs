@@ -1,0 +1,79 @@
+Name     TIM_20v8;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g20v8;
+
+/* FLZ3_TIM, from captures of the chip on a Brutus-28 (a run of galre
+   with every one of its 14 input pins walked, pin 1 among them: 16384
+   input vectors, and 39 walks for the latches).
+   Compile with: cupl -jaxm4 TIM_20v8.pld
+
+   No registers: clock edges on pin 1 change nothing, and nothing reads
+   pin 1.  Three latches built from feedback (pins 18, 20, 21) and five
+   outputs without state.  They read pins 2, 3, 10, 11, 13 and 14.
+   Pins 1, 4 to 9 and 23 are read by nothing.
+
+   Pin 21 goes low when pins 2 and 3 are low and pins 11 and 13 high,
+   and stays low until pin 2 or pin 3 goes high.
+   Pins 17 and 22 are low while pins 21 and 14 are low.
+   Pin 20 goes low when pins 21, 14 and 10 are low, and stays low while
+   pins 21 and 14 are.
+   Pin 18 goes low when pins 3, 21 and 11 are low and either pins 10
+   and 13 are low or pin 14 is high; it stays low until pin 3 goes
+   high.  It is driven only while pin 2 is low.
+   Pin 19 is driven high while pin 2 is low.  Pins 15 and 16 are always
+   high.  The board reads settled levels: a pulse of a gate delay on
+   one of these three would not have been seen.
+
+   Device: the chip's label is not known to me.
+   This is the GAL20V8 build: the logic uses pins 15 to 22 as
+   outputs and pins 14 and 23 as inputs only, so it fits one.
+   flz3_tim_galre_22v10 is the same logic for a GAL22V10, as the
+   chip was read. */
+
+Pin 1 = P1;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 10 = P10;
+Pin 11 = P11;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+Pin 20 = P20;
+Pin 21 = P21;
+Pin 22 = P22;
+Pin 23 = P23;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P18, P20, P21] = 0;
+
+!P15 = 'b'0;
+!P16 = 'b'0;
+!P17 = !P14 & !P21;
+!P18 = !P3 & !P10 & !P11 & !P13 & !P21
+    # !P3 & !P11 & P14 & !P21
+    # !P3 & !P18;
+P18.oe = !P2;
+!P19 = 'b'0;
+P19.oe = !P2;
+!P20 = !P14 & !P20 & !P21
+    # !P10 & !P14 & !P21;
+!P21 = !P2 & !P3 & P11 & P13
+    # !P2 & !P3 & !P21;
+!P22 = !P14 & !P21;

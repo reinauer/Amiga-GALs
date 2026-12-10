@@ -1,0 +1,94 @@
+Name     DACK;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g16v8;
+
+/* FLZ3_DACK, from captures of the chip on a Brutus-28 (a run of galre
+   with pin 11 held low for the walks and pin 1 enumerated: 451 walks,
+   2 states reached from power-up).
+   Compile with: cupl -jaxm4 DACK.pld
+
+   One register, five latches and two combinational outputs; reads pins
+   2 to 9.  Pin 1 is the clock, pin 11 the registers' output enable (it
+   switches pin 12 off).  Pins 10 (GND) and 20 (VCC) are the package
+   rails.
+
+   Pin 12 is the one clocked register: it loads high on a rising edge of
+   pin 1 when pins 4, 7, 9 are high and either pins 6 high and 8 low, or
+   pins 5 and 8 high.
+   Pins 14 and 15 are combinational.
+   Pins 13, 16, 17, 18, 19 are latches built from feedback: pin 7 (with
+   pin 9 or pin 8) opens them; pin 2 or pin 3 high, with pin 12 low,
+   drives the set of outputs that decode pins 2, 3, 8 and the register.
+
+   Pin 13's product terms that the main run's walks never reached (the
+   "Not seen" list below) were confirmed afterwards by a targeted run:
+   short clocked paths that park latch 18 or 19 low, raise P2 or P3 to
+   hold, or break the hold, driving each term to decide pin 13 at the
+   path-end state.  The chip matched the rebuilt JED at every one, so
+   every product term of pin 13 is exercised on silicon.
+
+   Device: a GAL16V8 by what the user said of the board's 20-pin parts;
+   the chip's label is not known to me. */
+
+Pin 1 = CLK;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 12 = P12;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P13, P16, P17, P18, P19] = 0;
+
+/* Not seen on the chip, for no walk tried gets there (a term may lack a
+   literal): !P13 by !P2 & !P3 & P7 & P9 & !P18 with P13 low; !P13 by !P2 &
+   !P3 & P7 & P9 & !P18 with P16 low; !P13 by !P2 & !P3 & P7 & P9 & !P18
+   with P17 low; !P13 by !P2 & !P3 & P7 & P9 & !P19 with P13 low; !P13 by
+   !P2 & !P3 & P7 & P9 & !P19 with P16 low; !P13 by !P2 & !P3 & P7 & P9 &
+   !P19 with P17 low; !P13 by P2 & P7 & P9 & !P13 by itself; !P13 by P3 &
+   P7 & P9 & !P13 with P18 low; !P13 by P3 & P7 & P9 & !P13 with P19 low. */
+
+!P12.d = P4 & P6 & P7 & !P8 & P9
+    # P4 & P5 & P7 & P8 & P9;
+!P13 = !P2 & !P3 & P7 & P9 & !P19
+    # !P2 & !P3 & P7 & P9 & !P18
+    # P7 & P9 & !P13 & P16 & P17
+    # P2 & P7 & P9 & !P13
+    # P3 & P7 & P9 & !P13;
+P14 = !P9 & P16 & P17 & P18 & P19
+    # !P7 & P16 & P17 & P18 & P19
+    # P2 & P16 & P17 & P18 & P19
+    # P12 & P16 & P17 & P18 & P19;
+!P15 = P7 & P8 & P9 & !P12 & !P16 & P17 & P19
+    # !P2 & P7 & P8 & P9 & !P12 & P17 & P19
+    # P7 & P8 & P9 & !P12 & P17 & !P18 & P19;
+!P16 = P2 & P3 & P7 & P8 & !P12 & !P13
+    # !P2 & P7 & P8 & !P12 & !P16
+    # P3 & P7 & P8 & !P12 & !P13 & !P16;
+!P17 = P2 & P3 & P7 & !P8 & P9 & !P12 & !P13
+    # !P2 & P7 & !P8 & P9 & !P12 & !P17
+    # P3 & P7 & !P8 & P9 & !P12 & !P17;
+!P18 = P2 & P3 & P7 & P8 & P9 & !P12 & P13
+    # !P2 & P7 & P8 & P9 & !P12 & !P18
+    # P3 & P7 & P8 & P9 & !P12 & !P18;
+!P19 = P2 & P3 & P7 & !P8 & P9 & !P12 & P13
+    # !P2 & P7 & !P8 & P9 & !P12 & !P19
+    # P3 & P7 & !P8 & P9 & !P12 & P13 & !P19;

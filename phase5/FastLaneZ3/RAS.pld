@@ -1,0 +1,93 @@
+Name     RAS;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g20v8ma;
+
+/* FLZ3_RAS, a PALCE20V8H, from captures of the chip on a Brutus-28
+   (galre's walks; the latches put together by hand from them).
+   Compile with: cupl -jaxm1 RAS.pld
+
+   Complex mode, every output always enabled.
+
+   Pins 15, 16, 21, 22: logic only.
+
+   Pins 17 to 20: four latches, at most one of them low, or all four.
+     pin 8 high               all four high
+     pin 8 low, pin 10 low    all four low, and they stay low until
+                              pin 8 is high
+     pin 8 low, pin 10 high   one goes low, chosen by pins 2, 3 (A),
+                              11, 13 (S) and 14, 23 (O) as numbers:
+                                A < S          pin 20 - A
+                                A = S          pin 20 - A - O, if that
+                                               is a pin from 17 to 20
+                                A > S          none
+                              and stays low until pin 8 is high or pin
+                              10 is low; no other goes low meanwhile. */
+
+Pin 1 = P1;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 10 = P10;
+Pin 11 = P11;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+Pin 20 = P20;
+Pin 21 = P21;
+Pin 22 = P22;
+Pin 23 = P23;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P17, P18, P19, P20] = 0;
+
+P15 = P4 & P5 & P6 & P7 & P10
+    # !P1 & P4 & P10
+    # P9;
+P16 = P4 & P5 & P6 & P7 & P10
+    # !P1 & P5 & P10
+    # P9;
+P21 = P4 & P5 & P6 & P7 & P10
+    # !P1 & P6 & P10
+    # P9;
+P22 = P4 & P5 & P6 & P7 & P10
+    # !P1 & P7 & P10
+    # P9;
+
+!P20 = !P8 & !P10
+    # !P8 & !P20
+    # !P8 & !P2 & !P3 & P11 & P17 & P18 & P19
+    # !P8 & !P2 & !P3 & P13 & P17 & P18 & P19
+    # !P8 & !P2 & !P3 & !P14 & !P23 & P17 & P18 & P19;
+!P19 = !P8 & !P10
+    # !P8 & !P19
+    # !P8 & P2 & !P3 & P13 & P17 & P18 & P20
+    # !P8 & P2 & !P3 & P11 & !P14 & !P23 & P17 & P18 & P20
+    # !P8 & !P2 & !P3 & !P11 & !P13 & P14 & !P23 & P17 & P18 & P20;
+!P18 = !P8 & !P10
+    # !P8 & !P18
+    # !P8 & !P2 & P3 & P11 & P13 & P17 & P19 & P20
+    # !P8 & !P2 & P3 & P13 & !P14 & !P23 & P17 & P19 & P20
+    # !P8 & P2 & !P3 & P11 & !P13 & P14 & !P23 & P17 & P19 & P20
+    # !P8 & !P2 & !P3 & !P11 & !P13 & !P14 & P23 & P17 & P19 & P20;
+!P17 = !P8 & !P10
+    # !P8 & !P17
+    # !P8 & P2 & P3 & P11 & P13 & !P14 & !P23 & P18 & P19 & P20
+    # !P8 & !P2 & P3 & !P11 & P13 & P14 & !P23 & P18 & P19 & P20
+    # !P8 & P2 & !P3 & P11 & !P13 & !P14 & P23 & P18 & P19 & P20
+    # !P8 & !P2 & !P3 & !P11 & !P13 & P14 & P23 & P18 & P19 & P20;

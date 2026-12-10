@@ -1,0 +1,63 @@
+Name     REQ;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g16v8;
+
+/* FLZ3_REQ, from captures of the chip on a Brutus-28 (a run of galre
+   with every one of its 16 input pins walked: 38 walks of 65536 input
+   vectors).
+   Compile with: cupl -jaxm4 REQ.pld
+
+   No registers.  Two outputs, pins 18 and 19, which read pins 1, 2, 5,
+   8, 9 and 11.  Pins 3, 4, 6, 7 and 12 to 17 are read by nothing, and
+   pins 12 to 17 are never driven.
+
+   Pin 19 is low while pin 1 is high and pin 2 is low.
+
+   Pin 18 is a latch built from feedback:
+     it is high whenever pin 1 is low, and when pin 2 is high and pin 9
+       low;
+     with pins 2 and 9 high it is low while pin 1 is high;
+     with pin 2 low and pin 1 high it is low if pin 11 is low; if pin 11
+       is high it is high if pin 8 is low, low if pin 8 is high and
+       pin 5 low, and keeps its level if pins 8 and 5 are high.
+   Its fifth and sixth product term only hold it while pin 2 changes.
+
+   Device: a GAL16V8 by what the user said of the board's 20-pin
+   parts; the chip's label is not known to me. */
+
+Pin 1 = P1;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 11 = P11;
+Pin 12 = P12;
+Pin 13 = P13;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P18] = 0;
+
+P18 = !P2 & P5 & P11 & P18
+    # !P2 & !P8 & P11
+    # P2 & !P9
+    # !P1
+    # !P8 & !P9 & P11
+    # P5 & !P9 & P11 & P18;
+!P19 = P1 & !P2;

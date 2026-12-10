@@ -1,0 +1,65 @@
+Name     ARB;
+Partno   x;
+Date     x;
+Revision 1;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g20v8;
+
+/* Recovered by galre from captures of the chip.
+   Compile with: cupl -jaxm4 ARB.pld */
+
+Pin 1 = CLK;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 4 = P4;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 7 = P7;
+Pin 8 = P8;
+Pin 9 = P9;
+Pin 10 = P10;
+Pin 11 = P11;
+Pin 14 = P14;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+Pin 20 = P20;
+Pin 21 = P21;
+Pin 22 = P22;
+Pin 23 = P23;
+
+/* A latch has product terms that only hold it while an input changes.
+   Minimising would remove them. */
+MIN [P15, P18, P19] = 0;
+
+!P15 = P8 & P11 & P16 & !P17
+    # P9 & !P10 & P11
+    # P4 & P8 & !P11
+    # P8 & !P15
+    # P11 & !P15;
+!P16.d = P2 & !P17 & !P22
+    # P2 & !P16 & P22;
+!P17.d = P2 & P8 & !P9 & P11 & !P17
+    # P2 & P8 & !P9 & P11 & P16
+    # P2 & !P9 & P11 & !P17 & P18
+    # P2 & !P9 & P11 & P16 & P18;
+!P18 = !P4 & P8 & P11 & !P14 & !P23
+    # !P4 & P5 & !P8 & P11 & !P19
+    # !P8 & P11 & !P16 & !P18
+    # !P4 & P8 & P11 & !P18
+    # !P4 & P11 & !P16 & !P18
+    # !P4 & P5 & P11 & !P18 & !P19;
+!P19 = !P5 & P8 & !P9 & P11 & !P17 & !P18
+    # !P5 & !P9 & P11 & !P17 & P18
+    # !P4 & P11 & !P19;
+P20 = P5;
+P21 = 'b'0;
+P21.oe = !P15;
+!P22.d = P2 & P16 & !P17 & P22 & !P18
+    # P2 & P4 & !P5 & !P16 & P17 & P22
+    # P2 & !P8 & P11 & P16 & !P17 & P22;

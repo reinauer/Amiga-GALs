@@ -1,0 +1,58 @@
+Name     STR;
+Partno   x;
+Date     x;
+Revision 2;
+Designer galre;
+Company  x;
+Assembly x;
+Location x;
+Device   g20v8ms;
+
+/* FLZ3_STR, from captures of the chip on a Brutus-28 (a run of galre from
+   the chip's power-up state with pin 13 held low; the output enable and
+   pin 18 added by hand).
+   Compile with: cupl -jaxm1 STR.pld
+
+   A GAL20V8 in its registered mode: eight registers on pins 15 to 22,
+   clocked by pin 1 and enabled while pin 13 is low.  All of them are
+   high after power-up.  Pin 18 never changes.  Only pins 2, 3, 5, 6 and
+   9 are read.
+
+   One clock with pin 5 low leads to pins 17 and 20 low and the others
+   high, from every state.  Revision 1 was read from that state and
+   lacks the four states that are reached from power-up only. */
+
+Pin 1 = CLK;
+Pin 2 = P2;
+Pin 3 = P3;
+Pin 5 = P5;
+Pin 6 = P6;
+Pin 9 = P9;
+Pin 13 = !OE;
+Pin 15 = P15;
+Pin 16 = P16;
+Pin 17 = P17;
+Pin 18 = P18;
+Pin 19 = P19;
+Pin 20 = P20;
+Pin 21 = P21;
+Pin 22 = P22;
+
+!P15.d = P5 & !P6 & !P15 & P17
+    # P5 & !P6 & P19 & P21 & !P22;
+!P16.d = P5 & P6 & !P16 & P17
+    # P5 & P6 & P19 & P21 & !P22;
+P17.d = P5 & !P9 & !P20 & P21 & !P22
+    # P3 & P5 & !P9 & P21 & !P22
+    # !P2 & P3 & P5 & !P9 & P21;
+!P18.d = 'b'0;
+!P19.d = P5 & P17 & !P22
+    # P5 & P19 & P21 & !P22;
+P20.d = P5 & !P20 & P21 & !P22
+    # P5 & P17 & !P22
+    # P5 & P19 & P20;
+!P21.d = P5 & !P21 & P22
+    # P5 & P17 & P22;
+!P22.d = P5 & P17 & !P22
+    # P5 & P19 & !P22
+    # P5 & !P17 & !P21;
